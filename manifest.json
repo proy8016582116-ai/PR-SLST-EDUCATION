@@ -1,10 +1,10 @@
 {
-  "id": "wbslst-education-pro",
-  "name": "WBSLST Education (Code-10) Pro",
+  "id": "/PR-SLST-EDUCATION/",
+  "name": "WBSLST Education Code-10 Pro",
   "short_name": "WBSLST Edu",
-  "description": "WBSLST Education (Code-10) & WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3,025+ MCQs, 10-Chapter Complete E-Book, 2,775+ One-Liners, 60-Mark Mock Tests and Offline Study Tools.",
-  "start_url": "index.html",
-  "scope": "./",
+  "description": "WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy featuring 3025 MCQs, 10-Chapter Complete E-Book, 2775 One-Liners, 60-Mark Mock Tests and Offline Study Tools.",
+  "start_url": "/PR-SLST-EDUCATION/index.html",
+  "scope": "/PR-SLST-EDUCATION/",
   "display": "standalone",
   "display_override": [
     "standalone",
@@ -21,25 +21,25 @@
   ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/PR-SLST-EDUCATION/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png",
+      "src": "/PR-SLST-EDUCATION/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "/PR-SLST-EDUCATION/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/PR-SLST-EDUCATION/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -47,14 +47,14 @@
   ],
   "screenshots": [
     {
-      "src": "screenshot-wide.png",
+      "src": "/PR-SLST-EDUCATION/screenshot-wide.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
       "label": "WBSLST Education Pro Dashboard"
     },
     {
-      "src": "screenshot-mobile.png",
+      "src": "/PR-SLST-EDUCATION/screenshot-mobile.png",
       "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow",

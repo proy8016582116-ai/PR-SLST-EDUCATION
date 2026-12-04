@@ -5794,6 +5794,6 @@ const UNITS = [{"id": 1, "title": "ইউনিট I: শিক্ষার দ�
     // Register Offline PWA Service Worker (GitHub Pages Ready)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('/PR-SLST-EDUCATION/sw.js', { scope: '/PR-SLST-EDUCATION/' }).catch(() => {});
       });
     }
