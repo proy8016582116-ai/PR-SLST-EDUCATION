@@ -1,26 +1,64 @@
 {
-  "name": "প্রসেনজিৎ রায় — WBSLST Education (Code-10) Pro",
+  "id": "./",
+  "name": "WBSLST Education (Code-10) Pro — প্রসেনজিৎ রায়",
   "short_name": "WBSLST Edu",
-  "description": "WBSSC SLST Education (Code-10) ও WBCHSE XI–XII — ৩,০২৫+ MCQ, ১০ অধ্যায়ের পূর্ণাঙ্গ ই-বুক, ২,৭৭৫+ ওয়ান-লাইনার ও প্রো স্টাডি টুলস।",
-  "start_url": "./",
+  "description": "WBSLST Education (Code-10) & WBCHSE XI-XII Pro Study App — 3,025+ MCQs, 10-Chapter Complete E-Book, 2,775+ One-Liners, 60-Mark Mock Tests & Offline Study Tools.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#0B1120",
   "theme_color": "#0B1120",
+  "dir": "ltr",
   "lang": "bn",
+  "categories": [
+    "education",
+    "books"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "WBSLST Education Pro Dashboard"
+    },
+    {
+      "src": "./screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "WBSLST Education Pro Mobile"
     }
   ]
 }

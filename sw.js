@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wbslst-edu-pro-v1';
+const CACHE_NAME = 'wbslst-edu-pro-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
