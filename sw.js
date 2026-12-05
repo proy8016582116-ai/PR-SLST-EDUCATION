@@ -1,8 +1,8 @@
-const CACHE_NAME = 'wbslst-edu-pro-v4';
+const CACHE_NAME = 'wbslst-edu-pro-v5';
 const ASSETS = [
   '/PR-SLST-EDUCATION/',
   '/PR-SLST-EDUCATION/index.html',
-  '/PR-SLST-EDUCATION/app.js',
+  '/PR-SLST-EDUCATION/app.js?v=5',
   '/PR-SLST-EDUCATION/manifest.json',
   '/PR-SLST-EDUCATION/icon-192.png',
   '/PR-SLST-EDUCATION/icon-512.png'

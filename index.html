@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, Mock Tests and Offline Study Tools." />
+  <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, PR Search and Offline Study Tools." />
   <meta name="theme-color" content="#0B1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=4" />
+  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=5" />
   <link rel="icon" type="image/png" sizes="192x192" href="/PR-SLST-EDUCATION/icon-192.png" />
   <link rel="apple-touch-icon" href="/PR-SLST-EDUCATION/icon-192.png" />
   <title>প্রসেনজিৎ রায় — WBSLST Education (Code-10) ৩,০২৫ MCQ কুইজ</title>
@@ -641,7 +641,7 @@
       <div class="drawer-group bg-indigo-50/70 border border-indigo-100 rounded-xl p-2 space-y-1">
         <div class="drawer-cat px-2 py-1 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
           <span>✨ PR স্টুডিও প্রো টুলস</span>
-          <span class="px-1.5 py-0.5 rounded-md bg-indigo-200/80 text-indigo-800 font-mono">12</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-indigo-200/80 text-indigo-800 font-mono">13</span>
         </div>
         <button onclick="closeNavDrawer(); openPremiumCentre();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">✨</span>
@@ -686,6 +686,10 @@
         <button onclick="closeNavDrawer(); openPersonalNotesModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">📝</span>
           <span class="flex-1 truncate">পার্সোনাল নোটবুক ও সেভার</span>
+        </button>
+        <button onclick="closeNavDrawer(); openPrSearchModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
+          <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">🔎</span>
+          <span class="flex-1 truncate">PR SEARCH (ওয়েব সার্চ)</span>
         </button>
         <button onclick="closeNavDrawer(); exportProCsvReport();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">📥</span>
@@ -803,6 +807,9 @@
               </button>
               <button onclick="switchMode('studyroom')" class="flex-1 sm:flex-none whitespace-nowrap px-3 py-1.5 rounded-xl bg-indigo-500/35 hover:bg-indigo-500/50 border border-indigo-300/30 text-white text-[11px] font-bold transition cursor-pointer">
                 স্টাডি রুম
+              </button>
+              <button onclick="openPrSearchModal()" class="flex-1 sm:flex-none whitespace-nowrap px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/22 border border-white/20 text-cyan-200 text-[11px] font-bold transition cursor-pointer" title="PR SEARCH ওয়েব সার্চ">
+                🔍 PR Search
               </button>
             </div>
           </div>
@@ -2343,6 +2350,63 @@
     </div>
   </div>
 
+    <!-- PR SEARCH Web Portal Modal -->
+  <div id="pr-search-modal" onclick="if(event.target===this) closePrSearchModal()" class="hidden fixed inset-0 z-[65] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="nasa-modal bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-indigo-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-400 text-white text-xs font-black tracking-wide">PR</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold tracking-wide">PR SEARCH</h3>
+            <p class="text-[10px] text-cyan-300">দ্রুত ওয়েব, PDF, স্কলার, ইউটিউব ও উইকিপিডিয়া সার্চ</p>
+          </div>
+        </div>
+        <button onclick="closePrSearchModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3.5">
+        <!-- 5 Engine Tabs -->
+        <div class="grid grid-cols-5 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button type="button" onclick="setPrSearchEngine('web', this)" class="prs-eng-btn py-1.5 rounded-lg bg-white text-indigo-700 shadow-2xs text-[11px] font-extrabold cursor-pointer transition">ওয়েব</button>
+          <button type="button" onclick="setPrSearchEngine('images', this)" class="prs-eng-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-bold cursor-pointer transition">ছবি</button>
+          <button type="button" onclick="setPrSearchEngine('scholar', this)" class="prs-eng-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-bold cursor-pointer transition">স্কলার</button>
+          <button type="button" onclick="setPrSearchEngine('youtube', this)" class="prs-eng-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-bold cursor-pointer transition">ইউটিউব</button>
+          <button type="button" onclick="setPrSearchEngine('wiki', this)" class="prs-eng-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-bold cursor-pointer transition">উইকি</button>
+        </div>
+
+        <!-- Search Form -->
+        <form id="prs-form" onsubmit="return runPrWebSearch(event)" class="flex items-center gap-1.5 rounded-2xl border-2 border-indigo-200 focus-within:border-indigo-500 bg-white px-3 py-1.5">
+          <span class="text-slate-400 text-sm">🔍</span>
+          <input id="prs-input" type="text" placeholder="PR SEARCH-এ যেকোনো কিছু খুঁজুন..." autocomplete="off" required class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none py-1.5" />
+          <button type="button" id="prs-voice-btn" onclick="startPrSearchVoice()" class="w-8 h-8 rounded-lg hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 flex items-center justify-center text-sm cursor-pointer" title="বাংলা ভয়েস সার্চ">🎤</button>
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer transition shrink-0">সার্চ →</button>
+        </form>
+
+        <!-- Smart Filters -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" onclick="setPrSearchFilter('none', this)" class="prs-flt-btn py-1 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-700 text-[11px] font-bold cursor-pointer">সব রেজাল্ট</button>
+          <button type="button" onclick="setPrSearchFilter('pdf', this)" class="prs-flt-btn py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">শুধু PDF</button>
+          <button type="button" onclick="setPrSearchFilter('gov', this)" class="prs-flt-btn py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">.gov.in</button>
+          <button type="button" onclick="setPrSearchFilter('recent', this)" class="prs-flt-btn py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer">শেষ ১ বছর</button>
+        </div>
+
+        <!-- Instant Result Launch Card -->
+        <div id="prs-launch-box" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <span id="prs-launch-label" class="font-bold text-indigo-950 truncate">সার্চ প্রস্তুত</span>
+          <a id="prs-launch-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-extrabold shrink-0">খুলুন ↗</a>
+        </div>
+
+        <!-- Quick WBSLST Shortcuts -->
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onclick="quickPrWebSearch('WBSSC SLST Education latest notification')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 text-[11px] font-bold cursor-pointer">WBSSC আপডেট</button>
+          <button type="button" onclick="quickPrWebSearch('NEP 2020 highlights in Bengali')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 text-[11px] font-bold cursor-pointer">NEP 2020</button>
+          <button type="button" onclick="quickPrWebSearch('WBCHSE Class XI XII Education Semester syllabus')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 text-[11px] font-bold cursor-pointer">XI–XII সিলেবাস</button>
+          <button type="button" onclick="quickPrWebSearch('UGC NET Education previous year questions')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 text-[11px] font-bold cursor-pointer">NET Education PYQ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Global Search Modal -->
   <div id="global-search-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl border-2 border-indigo-200 space-y-3 mt-6">
@@ -2367,7 +2431,7 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=5"></script>
   <!-- Smart Back-to-Top Floating Button -->
   <button id="pro-scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে যান" class="hidden fixed bottom-20 md:bottom-6 left-4 z-40 w-10 h-10 rounded-2xl bg-slate-900/90 hover:bg-indigo-600 text-white shadow-lg border border-white/15 flex items-center justify-center text-sm font-extrabold cursor-pointer transition no-print" title="একদম উপরে যান">↑</button>
 </body>

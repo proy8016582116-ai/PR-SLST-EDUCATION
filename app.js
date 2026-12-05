@@ -5791,7 +5791,98 @@ const UNITS = [{"id": 1, "title": "ইউনিট I: শিক্ষার দ�
     setTimeout(updateGlobalTabBar, 120);
 
   
-    // Register Offline PWA Service Worker (GitHub Pages Ready)
+    /* ==================== PR SEARCH EMBEDDED PORTAL ==================== */
+    const PRS_ENGINES = {
+      web:     { url: 'https://www.google.com/search', param: 'q', extra: '', ph: 'PR SEARCH-এ যেকোনো কিছু খুঁজুন...' },
+      images:  { url: 'https://www.google.com/search', param: 'q', extra: 'isch', ph: 'PR SEARCH-এ ছবি খুঁজুন...' },
+      scholar: { url: 'https://scholar.google.com/scholar', param: 'q', extra: '', ph: 'গবেষণাপত্র ও আর্টিকেল খুঁজুন...' },
+      youtube: { url: 'https://www.youtube.com/results', param: 'search_query', extra: '', ph: 'শিক্ষামূলক ভিডিও খুঁজুন...' },
+      wiki:    { url: 'https://bn.wikipedia.org/w/index.php', param: 'search', extra: '', ph: 'বাংলা উইকিপিডিয়ায় খুঁজুন...' }
+    };
+    let prsEngine = 'web';
+    let prsFilter = 'none';
+
+    function openPrSearchModal() {
+      const m = document.getElementById('pr-search-modal');
+      if (m) m.classList.remove('hidden');
+      const inp = document.getElementById('prs-input');
+      if (inp) setTimeout(() => inp.focus(), 40);
+    }
+    function closePrSearchModal() {
+      const m = document.getElementById('pr-search-modal');
+      if (m) m.classList.add('hidden');
+    }
+    function setPrSearchEngine(key, btn) {
+      prsEngine = key;
+      const eng = PRS_ENGINES[key] || PRS_ENGINES.web;
+      const inp = document.getElementById('prs-input');
+      if (inp) inp.placeholder = eng.ph;
+      document.querySelectorAll('.prs-eng-btn').forEach(b => {
+        b.className = b === btn
+          ? 'prs-eng-btn py-1.5 rounded-lg bg-white text-indigo-700 shadow-2xs text-[11px] font-extrabold cursor-pointer transition'
+          : 'prs-eng-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-[11px] font-bold cursor-pointer transition';
+      });
+    }
+    function setPrSearchFilter(flt, btn) {
+      prsFilter = flt;
+      document.querySelectorAll('.prs-flt-btn').forEach(b => {
+        b.className = b === btn
+          ? 'prs-flt-btn py-1 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-700 text-[11px] font-bold cursor-pointer'
+          : 'prs-flt-btn py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer';
+      });
+    }
+    function runPrWebSearch(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('prs-input');
+      let q = (inp ? inp.value : '').trim();
+      if (!q) return false;
+      const eng = PRS_ENGINES[prsEngine] || PRS_ENGINES.web;
+      let query = q;
+      if (prsEngine === 'web') {
+        if (prsFilter === 'pdf' && !query.includes('filetype:pdf')) query += ' filetype:pdf';
+        else if (prsFilter === 'gov' && !query.includes('site:gov.in')) query += ' site:gov.in';
+      }
+      const params = new URLSearchParams();
+      params.set(eng.param, query);
+      if (eng.extra) params.set('tbm', eng.extra);
+      if (prsEngine === 'web' && prsFilter === 'recent') params.set('tbs', 'qdr:y');
+      const url = `${eng.url}?${params.toString()}`;
+
+      const box = document.getElementById('prs-launch-box');
+      const lbl = document.getElementById('prs-launch-label');
+      const lnk = document.getElementById('prs-launch-link');
+      if (lbl) lbl.textContent = `PR SEARCH: “${q}”`;
+      if (lnk) lnk.href = url;
+      if (box) box.classList.remove('hidden');
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return false;
+    }
+    function quickPrWebSearch(text) {
+      const inp = document.getElementById('prs-input');
+      if (inp) inp.value = text;
+      runPrWebSearch();
+    }
+    function startPrSearchVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      try {
+        const rec = new SR();
+        rec.lang = 'bn-IN';
+        rec.onresult = (ev) => {
+          const text = ev.results[0][0].transcript;
+          quickPrWebSearch(text);
+        };
+        rec.start();
+      } catch (e) {}
+    }
+
+    if (typeof CMD_ITEMS !== 'undefined') {
+      CMD_ITEMS.splice(2, 0, { icon: '🔎', title: 'PR SEARCH (ওয়েব, PDF, স্কলার, ইউটিউব সার্চ)', cat: 'PRO টুল', fn: () => openPrSearchModal() });
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePrSearchModal(); });
+
+    // Register Offline PWA Service Worker for /PR-SLST-EDUCATION/
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/PR-SLST-EDUCATION/sw.js', { scope: '/PR-SLST-EDUCATION/' }).catch(() => {});
