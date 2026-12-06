@@ -1,15 +1,11 @@
-const CACHE_NAME = 'wbslst-edu-pro-v8';
+const CACHE_NAME = 'wbslst-edu-pro-v9';
 const ASSETS = [
   '/PR-SLST-EDUCATION/',
   '/PR-SLST-EDUCATION/index.html',
-  '/PR-SLST-EDUCATION/app.js?v=7',
+  '/PR-SLST-EDUCATION/app.js?v=9',
   '/PR-SLST-EDUCATION/manifest.json',
   '/PR-SLST-EDUCATION/icon-192.png',
-  '/PR-SLST-EDUCATION/icon-512.png',
-  '/PR-SLST-EDUCATION/data/questions.json?v=7',
-  '/PR-SLST-EDUCATION/data/notes_ebook.json?v=7',
-  '/PR-SLST-EDUCATION/data/oneliners.json?v=7',
-  '/PR-SLST-EDUCATION/data/hssem.json?v=7'
+  '/PR-SLST-EDUCATION/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
