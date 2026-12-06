@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, PR Search and Offline Study Tools." />
+  <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, Topper Mastery Lab, Cloud Sync, PR Search and Offline PWA Tools." />
   <meta name="theme-color" content="#0B1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=5" />
+  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=8" />
   <link rel="icon" type="image/png" sizes="192x192" href="/PR-SLST-EDUCATION/icon-192.png" />
   <link rel="apple-touch-icon" href="/PR-SLST-EDUCATION/icon-192.png" />
   <title>প্রসেনজিৎ রায় — WBSLST Education (Code-10) ৩,০২৫ MCQ কুইজ</title>
@@ -447,6 +447,16 @@
     html.dark-mode main section:not(#home-view) .text-slate-700,
     html.dark-mode main section:not(#home-view) .text-slate-600 { color: #cbd5e1 !important; }
 
+  
+    /* Bulletproof Dark Mode Contrast for Quiz Options & Explanations */
+    html.dark-mode #options-list button.bg-white { background-color: #0f172a !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+    html.dark-mode #options-list button.bg-indigo-100\/80 { background-color: rgba(79, 70, 229, 0.35) !important; border-color: #818cf8 !important; color: #ffffff !important; }
+    html.dark-mode #options-list button.bg-emerald-50 { background-color: rgba(16, 185, 129, 0.22) !important; border-color: #34d399 !important; color: #ecfdf5 !important; }
+    html.dark-mode #options-list button.bg-rose-50 { background-color: rgba(244, 63, 94, 0.22) !important; border-color: #fb7185 !important; color: #fff1f2 !important; }
+    html.dark-mode #explanation-box { background: #1e293b !important; border-color: #475569 !important; color: #f1f5f9 !important; }
+    html.dark-mode #explanation-box .text-emerald-800 { color: #6ee7b7 !important; }
+    html.dark-mode #explanation-box .text-amber-900 { color: #fcd34d !important; }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -641,7 +651,7 @@
       <div class="drawer-group bg-indigo-50/70 border border-indigo-100 rounded-xl p-2 space-y-1">
         <div class="drawer-cat px-2 py-1 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
           <span>✨ PR স্টুডিও প্রো টুলস</span>
-          <span class="px-1.5 py-0.5 rounded-md bg-indigo-200/80 text-indigo-800 font-mono">13</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-indigo-200/80 text-indigo-800 font-mono">15</span>
         </div>
         <button onclick="closeNavDrawer(); openPremiumCentre();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">✨</span>
@@ -690,6 +700,14 @@
         <button onclick="closeNavDrawer(); openPrSearchModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">🔎</span>
           <span class="flex-1 truncate">PR SEARCH (ওয়েব সার্চ)</span>
+        </button>
+        <button onclick="closeNavDrawer(); openTopperLabModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
+          <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">🏆</span>
+          <span class="flex-1 truncate">টপার মাস্টারি ল্যাব (Match + A&amp;R)</span>
+        </button>
+        <button onclick="closeNavDrawer(); openCloudSyncModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
+          <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">☁️</span>
+          <span class="flex-1 truncate">ক্লাউড সিঙ্ক ও JSON ব্যাকআপ</span>
         </button>
         <button onclick="closeNavDrawer(); exportProCsvReport();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">📥</span>
@@ -2407,6 +2425,76 @@
     </div>
   </div>
 
+    <!-- Cloud Sync (Firebase REST) & Full Backup Modal -->
+  <div id="cloud-sync-modal" onclick="if(event.target===this) closeCloudSyncModal()" class="hidden fixed inset-0 z-[65] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="nasa-modal bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-indigo-200 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">☁️</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold">ক্লাউড সিঙ্ক (Firebase) ও ব্যাকআপ</h3>
+            <p class="text-[10px] text-cyan-300">ফোন ও ল্যাপটপে প্রোগ্রেস, বুকমার্ক ও নোট অটো-সিঙ্ক করুন</p>
+          </div>
+        </div>
+        <button onclick="closeCloudSyncModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <!-- Firebase Realtime DB REST Sync -->
+        <div class="rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-indigo-950">১. ফ্রি Firebase Realtime DB সিঙ্ক</div>
+          <input id="cs-fb-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500" />
+          <input id="cs-sync-pin" type="text" placeholder="আপনার সিক্রেট সিঙ্ক আইডি (যেমন: prasenjit_slst_2026)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500" />
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="cloudSyncPush()" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer transition">☁️ ক্লাউডে সেভ (Push)</button>
+            <button onclick="cloudSyncPull()" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition">⬇️ ক্লাউড থেকে আনুন (Pull)</button>
+          </div>
+          <div id="cs-status" class="text-[11px] font-bold text-slate-600">স্ট্যাটাস: প্রস্তুত</div>
+        </div>
+
+        <!-- Instant Offline Full JSON Backup / Restore -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-800">২. অফলাইন ফুল ব্যাকআপ ও রিস্টোর (.JSON)</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadFullBackupJson()" class="py-2 rounded-xl bg-white border border-slate-300 hover:border-indigo-400 text-slate-800 text-xs font-bold cursor-pointer transition">📥 ব্যাকআপ ডাউনলোড</button>
+            <label class="py-2 rounded-xl bg-white border border-slate-300 hover:border-emerald-400 text-slate-800 text-xs font-bold cursor-pointer transition text-center">
+              📤 ফাইল থেকে রিস্টোর
+              <input type="file" accept=".json" onchange="restoreFullBackupJson(this)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Topper Mastery Lab Modal (Match-the-Following + Assertion-Reason + Comparative Matrix) -->
+  <div id="topper-lab-modal" onclick="if(event.target===this) closeTopperLabModal()" class="hidden fixed inset-0 z-[65] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="nasa-modal bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-indigo-200 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🏆</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold">টপার মাস্টারি ল্যাব (WBSSC SLST ও NET স্ট্যান্ডার্ড)</h3>
+            <p class="text-[10px] text-cyan-300">স্তম্ভ মেলানো (Match) • বিবৃতি–যুক্তি (A&amp;R) • এক-পাতায় তুলনামূলক মাস্টার ম্যাট্রিক্স</p>
+          </div>
+        </div>
+        <button onclick="closeTopperLabModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Clean Tabs -->
+      <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="tl-tab-match" onclick="setTopperTab('match')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer transition">🔗 স্তম্ভ মেলানো (১৫ সেট)</button>
+          <button id="tl-tab-ar" onclick="setTopperTab('ar')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition">⚖️ বিবৃতি–যুক্তি (১৫ প্রশ্ন)</button>
+          <button id="tl-tab-matrix" onclick="setTopperTab('matrix')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition">📊 তুলনামূলক মাস্টার চার্ট (৫টি)</button>
+        </div>
+        <span id="tl-score-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-mono font-extrabold">স্কোর: ০</span>
+      </div>
+
+      <div id="tl-body" class="p-4 sm:p-5 space-y-4 max-h-[72vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
   <!-- Global Search Modal -->
   <div id="global-search-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl border-2 border-indigo-200 space-y-3 mt-6">
@@ -2431,8 +2519,9 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=8"></script>
   <!-- Smart Back-to-Top Floating Button -->
   <button id="pro-scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে যান" class="hidden fixed bottom-20 md:bottom-6 left-4 z-40 w-10 h-10 rounded-2xl bg-slate-900/90 hover:bg-indigo-600 text-white shadow-lg border border-white/15 flex items-center justify-center text-sm font-extrabold cursor-pointer transition no-print" title="একদম উপরে যান">↑</button>
+<div id="pwa-boot-loader" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[80] px-4 py-2 rounded-full bg-slate-900/95 text-white text-xs font-bold shadow-xl border border-indigo-400/40 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span>প্রশ্ন ব্যাংক ও ই-বুক লোড হচ্ছে...</span></div>
 </body>
 </html>
