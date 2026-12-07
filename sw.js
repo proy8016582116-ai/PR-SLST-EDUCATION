@@ -1,8 +1,8 @@
-const CACHE_NAME = 'wbslst-edu-pro-v9';
+const CACHE_NAME = 'wbslst-edu-pro-v10';
 const ASSETS = [
   '/PR-SLST-EDUCATION/',
   '/PR-SLST-EDUCATION/index.html',
-  '/PR-SLST-EDUCATION/app.js?v=9',
+  '/PR-SLST-EDUCATION/app.js?v=10',
   '/PR-SLST-EDUCATION/manifest.json',
   '/PR-SLST-EDUCATION/icon-192.png',
   '/PR-SLST-EDUCATION/icon-512.png'
@@ -12,6 +12,10 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

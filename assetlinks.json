@@ -1,8 +1,14 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.proy8016582116_ai.app2",
-        "sha256_cert_fingerprints": ["CF:70:7B:5A:67:C3:D7:1C:4C:C7:A9:FC:A1:D6:F9:9E:81:1C:B8:21:3B:E3:11:73:A9:E2:96:15:54:F7:BF:40"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.proy8016582116_ai.pr_slst_education.twa",
+      "sha256_cert_fingerprints": [
+        "PASTE_YOUR_PWABUILDER_SHA256_FINGERPRINT_HERE"
+      ]
+    }
+  }
+]
