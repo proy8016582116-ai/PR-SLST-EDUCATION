@@ -5998,6 +5998,165 @@ if (typeof CMD_ITEMS !== 'undefined') {
 CMD_ITEMS.push({ icon: '🚪', title: 'অ্যাপ থেকে বের হোন (Exit & Save)', cat: 'সিস্টেম', fn: () => openExitModal() });
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeExitModal(); });
+/* ==================== FULL-STACK AUTH & BACKEND API CLIENT ==================== */
+const AUTH_SESSION_KEY = 'wbslst_auth_session_v1';
+const AUTH_LOCAL_USERS_KEY = 'wbslst_local_users_v1';
+const AUTH_API_KEY = 'wbslst_backend_api_url_v1';
+let authMode = 'login';
+let authSession = null;
+try { authSession = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); } catch (e) {}
+function getAuthApiUrl() {
+try { return (localStorage.getItem(AUTH_API_KEY) || '').trim().replace(/\/+$/, ''); } catch (e) { return ''; }
+}
+function saveAuthApiUrl(v) {
+try { localStorage.setItem(AUTH_API_KEY, (v || '').trim().replace(/\/+$/, '')); } catch (e) {}
+}
+function openAuthModal() {
+const m = document.getElementById('auth-modal');
+if (m) m.classList.remove('hidden');
+const uInp = document.getElementById('auth-api-url');
+if (uInp) uInp.value = getAuthApiUrl();
+renderAuthModalState();
+}
+function closeAuthModal() {
+const m = document.getElementById('auth-modal');
+if (m) m.classList.add('hidden');
+}
+function setAuthMode(mode) {
+authMode = mode;
+const nw = document.getElementById('auth-name-wrap');
+const btn = document.getElementById('auth-submit-btn');
+const tL = document.getElementById('auth-tab-login');
+const tR = document.getElementById('auth-tab-register');
+if (nw) nw.classList.toggle('hidden', mode !== 'register');
+if (btn) btn.textContent = mode === 'register' ? '✨ অ্যাকাউন্ট তৈরি করুন' : '🔐 লগইন করুন';
+if (tL) tL.className = mode === 'login' ? 'py-1.5 rounded-lg bg-white text-indigo-700 text-xs font-extrabold shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 text-xs font-bold cursor-pointer';
+if (tR) tR.className = mode === 'register' ? 'py-1.5 rounded-lg bg-white text-indigo-700 text-xs font-extrabold shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 text-xs font-bold cursor-pointer';
+}
+function renderAuthModalState() {
+const lo = document.getElementById('auth-logged-out');
+const li = document.getElementById('auth-logged-in');
+if (!lo || !li) return;
+if (authSession && authSession.email) {
+lo.classList.add('hidden');
+li.classList.remove('hidden');
+document.getElementById('auth-user-name').textContent = authSession.name || 'ব্যবহারকারী';
+document.getElementById('auth-user-email').textContent = authSession.email;
+document.getElementById('auth-user-mode').textContent = authSession.remote ? '🌐 ব্যাকএন্ড সার্ভার + JWT সংযুক্ত' : '💻 অফলাইন লোকাল অ্যাকাউন্ট সক্রিয়';
+} else {
+lo.classList.remove('hidden');
+li.classList.add('hidden');
+setAuthMode(authMode);
+}
+}
+async function checkBackendHealth() {
+const st = document.getElementById('auth-status-msg');
+const api = getAuthApiUrl();
+if (!api) { if (st) st.textContent = '💻 কোনো সার্ভার URL নেই — অফলাইন লোকাল মোডে চলবে।'; return; }
+if (st) st.textContent = '⏳ সার্ভার যাচাই হচ্ছে...';
+try {
+const res = await fetch(api + '/api/health');
+const data = await res.json();
+if (st) st.textContent = data.ok ? `✅ সার্ভার সচল আছে (DB: ${data.db || 'connected'})` : '⚠️ সার্ভার সাড়া দেয়নি।';
+} catch (e) {
+if (st) st.textContent = '❌ সার্ভারে সংযোগ করা যায়নি — URL যাচাই করুন।';
+}
+}
+async function submitAuthForm(e) {
+if (e) e.preventDefault();
+const st = document.getElementById('auth-status-msg');
+const name = (document.getElementById('auth-name')?.value || '').trim();
+const email = (document.getElementById('auth-email')?.value || '').trim().toLowerCase();
+const password = document.getElementById('auth-pass')?.value || '';
+const api = getAuthApiUrl();
+if (!email || password.length < 6) {
+if (st) st.textContent = '⚠️ সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।';
+return false;
+}
+if (api) {
+if (st) st.textContent = '⏳ সার্ভারের সাথে সংযোগ হচ্ছে...';
+try {
+const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+const res = await fetch(api + endpoint, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ name: name || email.split('@')[0], email, password })
+});
+const data = await res.json();
+if (!res.ok) throw new Error(data.error || 'অথেন্টিকেশন ব্যর্থ');
+authSession = { name: data.user.name, email: data.user.email, token: data.token, remote: true };
+try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(authSession)); } catch (er) {}
+if (st) st.textContent = '✅ সফলভাবে লগইন হয়েছে!';
+renderAuthModalState();
+} catch (err) {
+if (st) st.textContent = '❌ ' + (err.message || 'সার্ভার ত্রুটি');
+}
+return false;
+}
+let users = {};
+try { users = JSON.parse(localStorage.getItem(AUTH_LOCAL_USERS_KEY) || '{}'); } catch (er) {}
+const passHash = btoa(unescape(encodeURIComponent(password + '::wbslst_salt')));
+if (authMode === 'register') {
+if (users[email]) { if (st) st.textContent = '⚠️ এই ইমেইলে আগেই অ্যাকাউন্ট আছে, লগইন করুন।'; return false; }
+users[email] = { name: name || email.split('@')[0], email, passHash };
+try { localStorage.setItem(AUTH_LOCAL_USERS_KEY, JSON.stringify(users)); } catch (er) {}
+} else {
+if (!users[email] || users[email].passHash !== passHash) {
+if (st) st.textContent = '❌ ইমেইল বা পাসওয়ার্ড ভুল (নতুন হলে আগে অ্যাকাউন্ট তৈরি করুন)।';
+return false;
+}
+}
+authSession = { name: users[email].name, email, token: 'local', remote: false };
+try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(authSession)); } catch (er) {}
+if (st) st.textContent = '✅ লোকাল অ্যাকাউন্টে লগইন সফল!';
+renderAuthModalState();
+return false;
+}
+function logoutAuthUser() {
+authSession = null;
+try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+const st = document.getElementById('auth-status-msg');
+if (st) st.textContent = 'লগআউট সম্পন্ন হয়েছে।';
+renderAuthModalState();
+}
+async function syncToBackendDb(dir) {
+const st = document.getElementById('auth-status-msg');
+const api = getAuthApiUrl();
+if (!authSession || !authSession.remote || !api) {
+if (st) st.textContent = 'ℹ️ ব্যাকএন্ড সার্ভার URL সেট করে লগইন করলে ক্লাউড ডেটাবেসে সিঙ্ক হবে (অফলাইনে সব ডেটা ব্রাউজারেই সেভ আছে)।';
+return;
+}
+if (st) st.textContent = dir === 'push' ? '⏳ ডেটাবেসে সেভ হচ্ছে...' : '⏳ ডেটাবেস থেকে আনা হচ্ছে...';
+try {
+if (dir === 'push') {
+const res = await fetch(api + '/api/progress', {
+method: 'PUT',
+headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authSession.token },
+body: JSON.stringify({ data: buildFullSyncPayload() })
+});
+if (!res.ok) throw new Error('HTTP ' + res.status);
+if (st) st.textContent = '✅ ডেটাবেসে সফলভাবে সেভ হয়েছে!';
+} else {
+const res = await fetch(api + '/api/progress', {
+headers: { 'Authorization': 'Bearer ' + authSession.token }
+});
+if (!res.ok) throw new Error('HTTP ' + res.status);
+const json = await res.json();
+if (json && json.data) {
+applyFullSyncPayload(json.data);
+if (st) st.textContent = '✅ ডেটাবেস থেকে সব প্রোগ্রেস রিস্টোর হয়েছে!';
+} else {
+if (st) st.textContent = 'ℹ️ ডেটাবেসে এখনো কোনো সেভ করা প্রোগ্রেস নেই।';
+}
+}
+} catch (err) {
+if (st) st.textContent = '❌ ডেটাবেস সিঙ্ক ব্যর্থ হয়েছে।';
+}
+}
+if (typeof CMD_ITEMS !== 'undefined') {
+CMD_ITEMS.splice(2, 0, { icon: '🔐', title: 'অ্যাকাউন্ট লগইন, রেজিস্ট্রেশন ও ডেটাবেস সিঙ্ক', cat: 'অ্যাকাউন্ট', fn: () => openAuthModal() });
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAuthModal(); });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
 window.addEventListener('load', () => {
 navigator.serviceWorker.register('/PR-SLST-EDUCATION/sw.js', { scope: '/PR-SLST-EDUCATION/' }).then((reg) => {
@@ -6006,9 +6165,7 @@ reg.addEventListener('updatefound', () => {
 const nw = reg.installing;
 if (!nw) return;
 nw.addEventListener('statechange', () => {
-if (nw.state === 'installed' && navigator.serviceWorker.controller && typeof showPwaUpdateBanner === 'function') {
-showPwaUpdateBanner(nw);
-}
+if (nw.state === 'installed' && navigator.serviceWorker.controller && typeof showPwaUpdateBanner === 'function') showPwaUpdateBanner(nw);
 });
 });
 }).catch(() => {});

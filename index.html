@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, Topper Mastery Lab, Cloud Sync, PR Search and Offline PWA Tools." />
+  <meta name="description" content="WBSLST Education Code-10 Full-Stack Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, Auth, Database Sync and Offline PWA." />
   <meta name="theme-color" content="#0B1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=10" />
+  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=11" />
   <link rel="icon" type="image/png" sizes="192x192" href="/PR-SLST-EDUCATION/icon-192.png" />
   <link rel="apple-touch-icon" href="/PR-SLST-EDUCATION/icon-192.png" />
   <title>প্রসেনজিৎ রায় — WBSLST Education (Code-10) ৩,০২৫ MCQ কুইজ</title>
@@ -662,7 +662,7 @@
       <div class="drawer-group bg-indigo-50/70 border border-indigo-100 rounded-xl p-2 space-y-1">
         <div class="drawer-cat px-2 py-1 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
           <span>✨ PR স্টুডিও প্রো টুলস</span>
-          <span class="px-1.5 py-0.5 rounded-md bg-indigo-200/80 text-indigo-800 font-mono">15</span>
+          <span class="px-1.5 py-0.5 rounded-md bg-indigo-200/80 text-indigo-800 font-mono">16</span>
         </div>
         <button onclick="closeNavDrawer(); openPremiumCentre();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">✨</span>
@@ -711,6 +711,10 @@
         <button onclick="closeNavDrawer(); openPrSearchModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">🔎</span>
           <span class="flex-1 truncate">PR SEARCH (ওয়েব সার্চ)</span>
+        </button>
+        <button onclick="closeNavDrawer(); openAuthModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
+          <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">🔐</span>
+          <span class="flex-1 truncate">অ্যাকাউন্ট, লগইন ও সার্ভার সিঙ্ক</span>
         </button>
         <button onclick="closeNavDrawer(); openTopperLabModal();" class="drawer-item w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:shadow-2xs flex items-center gap-2.5 cursor-pointer transition">
           <span class="drawer-icon w-6 h-6 rounded-md bg-white border border-slate-200/80 flex items-center justify-center text-xs shrink-0">🏆</span>
@@ -2529,6 +2533,69 @@
     <button onclick="document.getElementById('pwa-update-toast').classList.add('hidden')" class="text-slate-400 hover:text-white text-xs font-bold cursor-pointer">✕</button>
   </div>
 
+    <!-- Full-Stack Authentication, Backend API & Database Sync Modal -->
+  <div id="auth-modal" onclick="if(event.target===this) closeAuthModal()" class="hidden fixed inset-0 z-[66] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="nasa-modal bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-indigo-200 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🔐</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold">অ্যাকাউন্ট ও ব্যাকএন্ড ডেটাবেস সিঙ্ক</h3>
+            <p class="text-[10px] text-cyan-300">JWT অথেন্টিকেশন • REST API ব্যাকএন্ড • ক্লাউড ডেটাবেস</p>
+          </div>
+        </div>
+        <button onclick="closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 max-h-[76vh] overflow-y-auto">
+        <!-- Backend API URL Config -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-600">
+            <span>🌐 ব্যাকএন্ড সার্ভার URL (খালি রাখলে অফলাইন লোকাল মোড)</span>
+            <button onclick="checkBackendHealth()" class="text-indigo-600 hover:underline cursor-pointer">চেক করুন</button>
+          </div>
+          <input id="auth-api-url" type="url" oninput="saveAuthApiUrl(this.value)" placeholder="https://your-wbslst-api.onrender.com (অথবা http://localhost:4000)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-mono text-slate-900 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <!-- Logged-Out View (Login / Register Tabs) -->
+        <div id="auth-logged-out" class="space-y-3">
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button id="auth-tab-login" onclick="setAuthMode('login')" class="py-1.5 rounded-lg bg-white text-indigo-700 text-xs font-extrabold shadow-2xs cursor-pointer">লগইন (Sign In)</button>
+            <button id="auth-tab-register" onclick="setAuthMode('register')" class="py-1.5 rounded-lg text-slate-600 text-xs font-bold cursor-pointer">নতুন অ্যাকাউন্ট</button>
+          </div>
+
+          <form id="auth-form" onsubmit="return submitAuthForm(event)" class="space-y-2.5">
+            <div id="auth-name-wrap" class="hidden">
+              <input id="auth-name" type="text" placeholder="আপনার পূর্ণ নাম (যেমন: প্রসেনজিৎ রায়)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <input id="auth-email" type="email" required placeholder="ইমেইল ঠিকানা (যেমন: prasenjit@example.com)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-indigo-500" />
+            <input id="auth-pass" type="password" required minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-indigo-500" />
+            <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm cursor-pointer transition">🔐 লগইন করুন</button>
+          </form>
+        </div>
+
+        <!-- Logged-In View (Profile + Database Sync + Logout) -->
+        <div id="auth-logged-in" class="hidden space-y-3">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div id="auth-user-name" class="text-sm font-extrabold text-emerald-950 truncate">ব্যবহারকারী</div>
+              <div id="auth-user-email" class="text-xs text-emerald-800 truncate"></div>
+              <div id="auth-user-mode" class="text-[10px] font-mono font-bold text-indigo-700 mt-0.5"></div>
+            </div>
+            <button onclick="logoutAuthUser()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer shrink-0">লগআউট</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="syncToBackendDb('push')" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer transition">☁️ ডেটাবেসে সেভ করুন</button>
+            <button onclick="syncToBackendDb('pull')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition">⬇️ ডেটাবেস থেকে আনুন</button>
+          </div>
+        </div>
+
+        <div id="auth-status-msg" class="text-xs font-bold text-slate-600 text-center min-h-[18px]"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Global Search Modal -->
   <div id="global-search-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl border-2 border-indigo-200 space-y-3 mt-6">
@@ -2553,7 +2620,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=11"></script>
   <!-- Smart Back-to-Top Floating Button -->
   <button id="pro-scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে যান" class="hidden fixed bottom-20 md:bottom-6 left-4 z-40 w-10 h-10 rounded-2xl bg-slate-900/90 hover:bg-indigo-600 text-white shadow-lg border border-white/15 flex items-center justify-center text-sm font-extrabold cursor-pointer transition no-print" title="একদম উপরে যান">↑</button>
 </body>

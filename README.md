@@ -1,9 +1,14 @@
-# প্রসেনজিৎ রায় — WBSLST Education (Code-10) Pro (v7)
+# WBSLST Education (Code-10) Pro — Full-Stack Package
 
-## নতুন ৩টি ইঞ্জিনিয়ারিং আপগ্রেড
-1. **মডুলার ডেটা লেজি-লোডিং (`data/`):** মূল প্রশ্ন ব্যাংক, ই-বুক, ওয়ান-লাইনার ও XI–XII ডেটা আলাদা JSON ফাইলে ভাগ করা হয়েছে যাতে অ্যাপটি দ্রুত লোড হয় ও অফলাইনে ক্যাশ থাকে।
-2. **ক্লাউড সিঙ্ক (Firebase REST) ও ফুল ব্যাকআপ:** মেনু ড্রয়ারের **☁️ ক্লাউড সিঙ্ক ও JSON ব্যাকআপ** থেকে আপনার ফ্রি Firebase Realtime DB URL ও সিক্রেট আইডি দিয়ে ফোন-ল্যাপটপ সিঙ্ক করতে পারবেন।
-3. **Android TWA ফুল-স্ক্রিন (`.well-known/assetlinks.json`):** PWABuilder থেকে Android প্যাকেজ তৈরির সময় প্রাপ্ত SHA-256 fingerprint-টি `.well-known/assetlinks.json` ফাইলে বসিয়ে Commit করলেই ব্রাউজার অ্যাড্রেস বার ছাড়া ফুল-স্ক্রিন Android অ্যাপ চলবে।
+এই প্যাকেজে **Frontend + Backend + Database + JWT Authentication** সব একসাথে দেওয়া আছে:
 
-## GitHub Pages-এ আপলোডের নিয়ম
-এই ZIP আনজিপ করে `index.html`, `app.js`, `sw.js`, `manifest.json`, `data/` ফোল্ডার, `.well-known/` ফোল্ডার, আইকন ও `.nojekyll` ফাইলগুলো সরাসরি `PR-SLST-EDUCATION` রিপোজিটরির রুটে আপলোড ও Commit করুন।
+## ১. Frontend (`frontend/` ফোল্ডার — GitHub Pages)
+- `frontend/` ফোল্ডারের ভেতরের সব ফাইল (`index.html`, `app.js`, `sw.js`, `manifest.json`, আইকন, `.well-known/`, `.nojekyll`) সরাসরি আপনার `PR-SLST-EDUCATION` GitHub রিপোজিটরির রুটে আপলোড করুন।
+- নেভিগেশন ড্রয়ারের **🔐 অ্যাকাউন্ট, লগইন ও সার্ভার সিঙ্ক** থেকে অফলাইনে লোকাল অ্যাকাউন্ট এবং অনলাইনে আপনার ব্যাকএন্ড সার্ভার—দুইভাবেই লগইন ও সিঙ্ক করা যাবে।
+
+## ২. Backend + Database + Auth (`backend/` ফোল্ডার — Render / Local)
+- **লোকাল কম্পিউটারে চালাতে:** `cd backend && npm install && npm start` (কোনো এক্সটার্নাল DB ছাড়াই অটোমেটিক `local_database.json` তৈরি হয়ে `http://localhost:4000`-এ চলবে)।
+- **ফ্রি লাইভ ক্লাউড সার্ভার (Render + Supabase/Neon PostgreSQL):**
+  1. `backend/` ফোল্ডারটি GitHub-এ পুশ করে [Render.com](https://render.com)-এ নতুন Web Service হিসেবে কানেক্ট করুন।
+  2. ফ্রি PostgreSQL (`DATABASE_URL`) এবং `JWT_SECRET` সেট করুন—সার্ভার নিজে থেকেই `schema.sql` চালিয়ে `users` ও `user_progress` টেবিল তৈরি করে নেবে।
+  3. লাইভ Render URL-টি অ্যাপের **🔐 অ্যাকাউন্ট ও সার্ভার সিঙ্ক** বক্সে পেস্ট করে লগইন করুন!
