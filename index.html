@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0B1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=10" />
+  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=15" />
   <link rel="icon" type="image/png" sizes="192x192" href="/PR-SLST-EDUCATION/icon-192.png" />
   <link rel="apple-touch-icon" href="/PR-SLST-EDUCATION/icon-192.png" />
   <title>প্রসেনজিৎ রায় — WBSLST Education (Code-10) ৩,০২৫ MCQ কুইজ</title>
@@ -16,16 +16,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
           },
         },
-      },
-    };
+      };
+    }
   </script>
   <style>
     /* Anti-Copy Protection */
@@ -469,8 +471,10 @@
     }
 
   </style>
+  <link rel="stylesheet" href="./v13_upgrade.css?v=15" />
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <a href="#home-view" class="v13-skip-link">মূল বিষয়ে যান</a>
 
   <!-- Sticky Colorful Header -->
   <header id="pro-header" class="sticky top-0 z-30 bg-gradient-to-r from-[#0B1120] via-[#131C3A] to-[#0B1120] text-white shadow-[0_8px_30px_rgba(11,17,32,0.22)] border-b border-indigo-500/20">
@@ -1779,14 +1783,7 @@
     </p>
   </footer>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t-2 border-indigo-100 px-2 py-1.5 flex items-center justify-around shadow-2xl no-print">
-    <button onclick="switchMode('home')" id="mnav-home" class="flex flex-col items-center text-[10px] font-extrabold text-indigo-700 cursor-pointer"><span class="text-base">🏠</span>হোম</button>
-    <button onclick="switchMode('studyroom')" id="mnav-studyroom" class="flex flex-col items-center text-[10px] font-bold text-slate-600 cursor-pointer"><span class="text-base">📖</span>স্টাডি</button>
-    <button onclick="startNewMockAndOpen()" id="mnav-mock" class="flex flex-col items-center text-[10px] font-bold text-rose-600 cursor-pointer"><span class="text-base">🎯</span>মক</button>
-    <button onclick="switchMode('aiassist')" id="mnav-aiassist" class="flex flex-col items-center text-[10px] font-bold text-purple-600 cursor-pointer"><span class="text-base">🤖</span>AI</button>
-    <button onclick="switchMode('settings')" id="mnav-settings" class="flex flex-col items-center text-[10px] font-bold text-slate-600 cursor-pointer"><span class="text-base">⚙️</span>সেটিংস</button>
-  </nav>
+  <!-- Legacy duplicate mobile-bottom-nav removed in v13.1 -->
 
     <!-- ==================== NASA PRO SUITE MODALS & HUD ==================== -->
 
@@ -2559,7 +2556,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=15"></script>
   <!-- Smart Back-to-Top Floating Button -->
   <button id="pro-scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে যান" class="hidden fixed bottom-20 md:bottom-6 left-4 z-40 w-10 h-10 rounded-2xl bg-slate-900/90 hover:bg-indigo-600 text-white shadow-lg border border-white/15 flex items-center justify-center text-sm font-extrabold cursor-pointer transition no-print" title="একদম উপরে যান">↑</button>
 
@@ -2621,5 +2618,8 @@
   });
 })();
 </script>
+  <script src="./v15_content_pack.js?v=15" defer></script>
+  <script src="./v13_upgrade.js?v=15" defer></script>
+  <script src="./v14_genius_trainer.js?v=15" defer></script>
 </body>
 </html>
