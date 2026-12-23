@@ -363,3 +363,48 @@ body.v13-dark #notes-content h4 {
     display: none !important;
   }
 }
+
+/* ==================== v17 MOBILE 60FPS PERFORMANCE LAYER ==================== */
+/* Off-screen rendering skip for long reading sections */
+#notes-content > div,
+#pyq-list > *,
+#slst3-list > * {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 220px;
+}
+
+/* Lighter GPU cost on mobile & mid-range Android devices */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll !important;
+  }
+  .dash-kpi-card,
+  .v13-glass-strip,
+  .v13-reader-bar,
+  header,
+  #nav-drawer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .dash-kpi-card,
+  .v13-glass-strip {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+  body.v13-dark .dash-kpi-card,
+  body.v13-dark .v13-glass-strip {
+    background: rgba(15, 23, 42, 0.95) !important;
+  }
+  .v13-reader-bar {
+    background: rgba(255, 255, 255, 0.97) !important;
+  }
+  body.v13-dark .v13-reader-bar {
+    background: rgba(15, 23, 42, 0.97) !important;
+  }
+}
+
+/* Slightly crisper, lighter blur on desktop */
+@media (min-width: 769px) {
+  :root {
+    --v13-blur: blur(10px) saturate(130%);
+  }
+}

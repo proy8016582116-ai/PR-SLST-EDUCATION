@@ -291,7 +291,7 @@
     }
 
     const footer = document.getElementById('nav-drawer-footer');
-    if (footer && !document.getElementById('v13-drawer-tools')) {
+    if (footer && !document.getElementById('v14-drawer-genius-btn') && !document.getElementById('v13-drawer-tools')) {
       const tools = document.createElement('div');
       tools.id = 'v13-drawer-tools';
       tools.className = 'flex items-center gap-1.5';

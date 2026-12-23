@@ -7,14 +7,15 @@
   <meta name="theme-color" content="#0B1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=15" />
+  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=20" />
   <link rel="icon" type="image/png" sizes="192x192" href="/PR-SLST-EDUCATION/icon-192.png" />
   <link rel="apple-touch-icon" href="/PR-SLST-EDUCATION/icon-192.png" />
   <title>প্রসেনজিৎ রায় — WBSLST Education (Code-10) ৩,০২৫ MCQ কুইজ</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <script>
     if (typeof tailwind !== 'undefined') {
       tailwind.config = {
@@ -471,7 +472,9 @@
     }
 
   </style>
-  <link rel="stylesheet" href="./v13_upgrade.css?v=15" />
+  <link rel="stylesheet" href="./v13_upgrade.css?v=20" />
+  <link rel="stylesheet" href="./v20_ultra_design.css?v=20" />
+  <link rel="preload" href="./app.js?v=20" as="script" />
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
   <a href="#home-view" class="v13-skip-link">মূল বিষয়ে যান</a>
@@ -751,15 +754,30 @@
       </div>
     </nav>
 
-    <!-- Drawer Footer -->
-    <div id="nav-drawer-footer" class="p-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
-      <button onclick="closeNavDrawer(); openGlobalSearch();" class="flex-1 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer transition">
-        🔍 গ্লোবাল সার্চ
-      </button>
-      <button onclick="closeNavDrawer(); openExitModal();" class="px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer transition" title="অ্যাপ থেকে বের হোন">🚪 এক্সিট</button>
-      <button id="dark-mode-btn" onclick="closeNavDrawer(); toggleDarkMode();" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-extrabold cursor-pointer transition">
-        🌙 থিম
-      </button>
+    <!-- Drawer Footer (Clean 2-Line Layout) -->
+    <div id="nav-drawer-footer" class="p-2.5 bg-slate-50 border-t border-slate-200 flex flex-col gap-2 shrink-0 w-full box-border">
+      <div class="grid grid-cols-2 gap-2 w-full">
+        <button type="button" onclick="closeNavDrawer(); openGlobalSearch();" class="w-full px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>🔍</span><span>গ্লোবাল সার্চ</span>
+        </button>
+        <button type="button" onclick="closeNavDrawer(); openExitModal();" class="w-full px-2.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap" title="অ্যাপ থেকে বের হোন">
+          <span>🚪</span><span>এক্সিট</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5 w-full">
+        <button id="v14-drawer-genius-btn" type="button" onclick="closeNavDrawer(); if(typeof openGeniusTrainer==='function') openGeniusTrainer('dashboard');" class="w-full px-1 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[10px] font-black cursor-pointer transition flex items-center justify-center gap-0.5 whitespace-nowrap" title="Genius Exam Trainer">
+          <span>🧠</span><span>Genius</span>
+        </button>
+        <button type="button" onclick="closeNavDrawer(); if(typeof openSiSModal==='function') openSiSModal();" class="w-full px-1 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-[10px] font-black cursor-pointer transition flex items-center justify-center gap-0.5 whitespace-nowrap" title="SI /S পাঠ্যপুস্তক">
+          <span>📘</span><span>SI /S</span>
+        </button>
+        <button id="dark-mode-btn" type="button" onclick="closeNavDrawer(); if(typeof toggleV13Theme==='function') toggleV13Theme(); else if(typeof toggleDarkMode==='function') toggleDarkMode();" class="w-full px-1 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-extrabold cursor-pointer transition flex items-center justify-center gap-0.5 whitespace-nowrap" title="ডার্ক বা লাইট থিম">
+          <span class="v13-theme-icon">🌙</span><span>থিম</span>
+        </button>
+        <button type="button" onclick="closeNavDrawer(); if(typeof openV13Diagnostics==='function') openV13Diagnostics();" class="w-full px-1 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-200 text-[10px] font-extrabold cursor-pointer transition flex items-center justify-center gap-0.5 whitespace-nowrap" title="সিস্টেম টেস্ট">
+          <span>✅</span><span>টেস্ট</span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -2556,7 +2574,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=15"></script>
+  <script src="./app.js?v=20" defer></script>
   <!-- Smart Back-to-Top Floating Button -->
   <button id="pro-scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে যান" class="hidden fixed bottom-20 md:bottom-6 left-4 z-40 w-10 h-10 rounded-2xl bg-slate-900/90 hover:bg-indigo-600 text-white shadow-lg border border-white/15 flex items-center justify-center text-sm font-extrabold cursor-pointer transition no-print" title="একদম উপরে যান">↑</button>
 
@@ -2567,7 +2585,7 @@
       <span class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-base shrink-0">📘</span>
       <div class="min-w-0">
         <div class="text-xs sm:text-sm font-extrabold tracking-tight truncate">SI /S — শিক্ষাবিজ্ঞান সম্পূর্ণ পাঠ্যপুস্তক</div>
-        <div class="text-[10px] text-amber-200/90 truncate">WBPSC অবর বিদ্যালয় পরিদর্শক (SI of Schools) • ২৫ সেট মক টেস্টসহ</div>
+        <div id="si-s-header-progress" class="text-[10px] text-amber-200/95 truncate font-semibold">WBPSC অবর বিদ্যালয় পরিদর্শক (SI of Schools) • ২৫ সেট মক টেস্টসহ</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -2618,8 +2636,21 @@
   });
 })();
 </script>
-  <script src="./v15_content_pack.js?v=15" defer></script>
-  <script src="./v13_upgrade.js?v=15" defer></script>
-  <script src="./v14_genius_trainer.js?v=15" defer></script>
+  <script src="./v15_content_pack.js?v=20" defer></script>
+  <script src="./v18_exam_hit_pack.js?v=20" defer></script>
+  <script src="./v19_rank_decider_pack.js?v=20" defer></script>
+  <script src="./v13_upgrade.js?v=20" defer></script>
+  <script src="./v14_genius_trainer.js?v=20" defer></script>
+  <script src="./v20_ultra_design.js?v=20" defer></script>
+  <script>
+    window.addEventListener('message', function(e) {
+      if (!e || !e.data || e.data.type !== 'SI_PROGRESS') return;
+      var el = document.getElementById('si-s-header-progress');
+      if (!el) return;
+      var d = e.data;
+      var sec = d.section ? (' • ' + d.section) : '';
+      el.textContent = 'পৃষ্ঠা ' + d.page + ' / ' + d.totalPages + ' (' + d.pct + '% পড়া)' + sec;
+    });
+  </script>
 </body>
 </html>

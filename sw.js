@@ -1,25 +1,29 @@
-/* WBSLST Education Pro v13 — resilient GitHub Pages PWA service worker */
-const CACHE_NAME = 'wbslst-edu-pro-v15';
+/* WBSLST Education Pro v20 — Fast-Install Offline PWA Service Worker */
+const CACHE_NAME = 'wbslst-edu-pro-v20';
 const BASE_PATH = '/PR-SLST-EDUCATION/';
 const APP_SHELL = [
   BASE_PATH,
   `${BASE_PATH}index.html`,
-  `${BASE_PATH}v13_upgrade.css?v=15`,
-  `${BASE_PATH}app.js?v=15`,
-  `${BASE_PATH}v15_content_pack.js?v=15`,
-  `${BASE_PATH}v13_upgrade.js?v=15`,
-  `${BASE_PATH}v14_genius_trainer.js?v=15`,
-  `${BASE_PATH}manifest.json?v=15`,
+  `${BASE_PATH}v13_upgrade.css?v=20`,
+  `${BASE_PATH}v20_ultra_design.css?v=20`,
+  `${BASE_PATH}app.js?v=20`,
+  `${BASE_PATH}v15_content_pack.js?v=20`,
+  `${BASE_PATH}v18_exam_hit_pack.js?v=20`,
+  `${BASE_PATH}v19_rank_decider_pack.js?v=20`,
+  `${BASE_PATH}v13_upgrade.js?v=20`,
+  `${BASE_PATH}v14_genius_trainer.js?v=20`,
+  `${BASE_PATH}v20_ultra_design.js?v=20`,
+  `${BASE_PATH}manifest.json?v=20`,
   `${BASE_PATH}icon-192.png`,
-  `${BASE_PATH}icon-512.png`,
-  `${BASE_PATH}si_schools_textbook.html`
+  `${BASE_PATH}icon-512.png`
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
+    // Lazy-load 7.2 MB si_schools_textbook.html on demand so initial install is instant on mobile
     await Promise.allSettled(APP_SHELL.map(async (url) => {
-      const response = await fetch(url, { cache: 'reload' });
+      const response = await fetch(url);
       if (response.ok && response.type !== 'opaque') await cache.put(url, response);
     }));
     await self.skipWaiting();
@@ -61,6 +65,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Runtime cache-first with background refresh (covers si_schools_textbook.html lazily on first tap!)
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request);
