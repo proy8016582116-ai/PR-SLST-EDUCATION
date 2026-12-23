@@ -1,19 +1,19 @@
 /* WBSLST Education Pro v20 — Fast-Install Offline PWA Service Worker */
-const CACHE_NAME = 'wbslst-edu-pro-v20';
+const CACHE_NAME = 'wbslst-edu-pro-v20-2';
 const BASE_PATH = '/PR-SLST-EDUCATION/';
 const APP_SHELL = [
   BASE_PATH,
   `${BASE_PATH}index.html`,
-  `${BASE_PATH}v13_upgrade.css?v=20`,
-  `${BASE_PATH}v20_ultra_design.css?v=20`,
-  `${BASE_PATH}app.js?v=20`,
-  `${BASE_PATH}v15_content_pack.js?v=20`,
-  `${BASE_PATH}v18_exam_hit_pack.js?v=20`,
-  `${BASE_PATH}v19_rank_decider_pack.js?v=20`,
-  `${BASE_PATH}v13_upgrade.js?v=20`,
-  `${BASE_PATH}v14_genius_trainer.js?v=20`,
-  `${BASE_PATH}v20_ultra_design.js?v=20`,
-  `${BASE_PATH}manifest.json?v=20`,
+  `${BASE_PATH}v13_upgrade.css?v=20.2`,
+  `${BASE_PATH}v20_ultra_design.css?v=20.2`,
+  `${BASE_PATH}app.js?v=20.2`,
+  `${BASE_PATH}v15_content_pack.js?v=20.2`,
+  `${BASE_PATH}v18_exam_hit_pack.js?v=20.2`,
+  `${BASE_PATH}v19_rank_decider_pack.js?v=20.2`,
+  `${BASE_PATH}v13_upgrade.js?v=20.2`,
+  `${BASE_PATH}v14_genius_trainer.js?v=20.2`,
+  `${BASE_PATH}v20_ultra_design.js?v=20.2`,
+  `${BASE_PATH}manifest.json?v=20.2`,
   `${BASE_PATH}icon-192.png`,
   `${BASE_PATH}icon-512.png`
 ];

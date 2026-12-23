@@ -1,8 +1,9 @@
-/* ==================== WBSLST Education Pro v20 — ULTRA-DESIGN ENGINE (BENTO + 4-THEME STUDIO) ==================== */
+/* ==================== WBSLST Education Pro v20.1 — ULTRA-DESIGN ENGINE (BUG-FIXED) ==================== */
 (function () {
   'use strict';
 
   const THEME_KEY = 'wbslst_v20_theme';
+  const V13_PREF_KEY = 'wbslst_v13_prefs';
   const THEMES = [
     { id: 'indigo', label: 'Indigo', dot: '#6366f1' },
     { id: 'emerald', label: 'Emerald', dot: '#10b981' },
@@ -10,16 +11,22 @@
     { id: 'oled', label: 'OLED', dot: '#0f172a' }
   ];
 
+  function syncV13DarkPref(isDark) {
+    try {
+      const raw = localStorage.getItem(V13_PREF_KEY);
+      const prefs = raw ? JSON.parse(raw) : {};
+      prefs.dark = !!isDark;
+      localStorage.setItem(V13_PREF_KEY, JSON.stringify(prefs));
+    } catch (e) {}
+  }
+
   function applyV20Theme(themeId) {
     const valid = THEMES.some((t) => t.id === themeId) ? themeId : 'indigo';
     document.documentElement.setAttribute('data-v20-theme', valid);
-    if (valid === 'oled') {
-      document.documentElement.classList.add('dark-mode');
-      document.body.classList.add('v13-dark');
-    } else {
-      document.documentElement.classList.remove('dark-mode');
-      document.body.classList.remove('v13-dark');
-    }
+    const isDark = valid === 'oled';
+    document.documentElement.classList.toggle('dark-mode', isDark);
+    if (document.body) document.body.classList.toggle('v13-dark', isDark);
+    syncV13DarkPref(isDark);
     try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
     document.querySelectorAll('.v20-swatch').forEach((btn) => {
       if (btn.getAttribute('data-theme') === valid) btn.classList.add('active');
@@ -28,21 +35,81 @@
   }
   window.setV20Theme = applyV20Theme;
 
+  function wrapHeaderDarkToggle() {
+    if (typeof window.toggleDarkMode === 'function' && !window.toggleDarkMode._v20Wrapped) {
+      const origToggle = window.toggleDarkMode;
+      const wrapped = function () {
+        const res = origToggle.apply(this, arguments);
+        const nowDark = document.documentElement.classList.contains('dark-mode');
+        const nextTheme = nowDark ? 'oled' : 'indigo';
+        document.documentElement.setAttribute('data-v20-theme', nextTheme);
+        if (document.body) document.body.classList.toggle('v13-dark', nowDark);
+        syncV13DarkPref(nowDark);
+        try { localStorage.setItem(THEME_KEY, nextTheme); } catch (e) {}
+        document.querySelectorAll('.v20-swatch').forEach((btn) => {
+          if (btn.getAttribute('data-theme') === nextTheme) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+        return res;
+      };
+      wrapped._v20Wrapped = true;
+      window.toggleDarkMode = wrapped;
+    }
+  }
+
   function computeReadinessPct() {
     try {
-      const solved = (typeof state !== 'undefined' && state.solvedIds) ? Object.keys(state.solvedIds).length : 0;
+      const ans = (typeof state !== 'undefined' && state.practiceAnswers) ? state.practiceAnswers : null;
+      const solved = ans ? Object.keys(ans).length : 0;
       const total = (typeof QUESTIONS !== 'undefined' && QUESTIONS.length) ? QUESTIONS.length : 2450;
       if (solved > 0) return Math.min(100, Math.max(1, Math.round((solved / total) * 100)));
     } catch (e) {}
     return 0;
   }
 
+  function syncAllPostPackCounters() {
+    try {
+      if (typeof buildPracticeList === 'function') buildPracticeList();
+      const unitSelect = document.getElementById('unit-select');
+      if (unitSelect && typeof UNITS !== 'undefined' && typeof QUESTIONS !== 'undefined' && unitSelect.options) {
+        for (let i = 0; i < unitSelect.options.length; i++) {
+          const opt = unitSelect.options[i];
+          const uid = Number(opt.value);
+          if (!uid) continue;
+          const uObj = UNITS.find((u) => u.id === uid);
+          if (uObj) {
+            const cnt = QUESTIONS.filter((q) => q.u === uid).length;
+            opt.textContent = uObj.title + ' (' + cnt.toLocaleString('bn-BD') + 'টি)';
+          }
+        }
+      }
+      const kpiPool = document.getElementById('dash-kpi-pool');
+      if (kpiPool && typeof ALL_MOCK_POOL !== 'undefined') {
+        kpiPool.textContent = ALL_MOCK_POOL.length.toLocaleString('en-US');
+      }
+      if (typeof updateDashKpis === 'function') updateDashKpis();
+      if (typeof renderAll === 'function') renderAll();
+    } catch (e) {}
+  }
+
   function upgradeBentoVault() {
-    const bar = document.getElementById('v18-exam-hit-bar');
-    if (!bar) return;
+    let bar = document.getElementById('v18-exam-hit-bar');
+    if (!bar) {
+      const homeView = document.getElementById('home-view');
+      if (!homeView) return;
+      bar = document.createElement('div');
+      bar.id = 'v18-exam-hit-bar';
+      const firstChild = homeView.firstElementChild;
+      if (firstChild && firstChild.nextSibling) homeView.insertBefore(bar, firstChild.nextSibling);
+      else homeView.prepend(bar);
+    }
 
     const savedTheme = (function () {
-      try { return localStorage.getItem(THEME_KEY) || 'indigo'; } catch (e) { return 'indigo'; }
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        if (t) return t;
+        return document.documentElement.classList.contains('dark-mode') ? 'oled' : 'indigo';
+      } catch (e) { return 'indigo'; }
     })();
 
     const pct = computeReadinessPct();
@@ -87,13 +154,12 @@
 
     applyV20Theme(savedTheme);
   }
+  window.renderV20BentoBar = upgradeBentoVault;
 
   function bootV20() {
+    syncAllPostPackCounters();
+    wrapHeaderDarkToggle();
     upgradeBentoVault();
-    const savedTheme = (function () {
-      try { return localStorage.getItem(THEME_KEY) || 'indigo'; } catch (e) { return 'indigo'; }
-    })();
-    applyV20Theme(savedTheme);
   }
 
   if (document.readyState === 'loading') {
