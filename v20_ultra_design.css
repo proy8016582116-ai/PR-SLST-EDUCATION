@@ -297,3 +297,117 @@ html[data-v20-theme="oled"] .v20-bento-card {
   background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 55%, #020617 100%);
   border-color: rgba(129, 140, 248, 0.35);
 }
+
+
+/* ==================== v21 DASHBOARD PRO (#1 MISSION + #3 3-SECTION HUB) ==================== */
+.v21-mission-card {
+  background: var(--v20-surface, #ffffff);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: 1.15rem;
+  padding: 0.9rem 1rem;
+  box-shadow: var(--v20-shadow);
+}
+.v21-resume-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.58rem 0.78rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  background: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.v21-resume-btn:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+  background: #eef2ff;
+}
+.v21-resume-btn:active {
+  transform: scale(0.985);
+}
+.v21-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.44rem 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.76rem;
+}
+.v21-task-row.done {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.v21-task-row.done .v21-task-label {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+.v21-hub-card {
+  background: var(--v20-surface, #ffffff);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.1rem;
+  padding: 0.85rem;
+  box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.14);
+}
+.v21-hub-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.52rem 0.68rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.v21-hub-tile:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+.v21-hub-tile:active {
+  transform: scale(0.98);
+}
+
+/* Sepia theme overrides for v21 cards */
+html[data-v20-theme="sepia"]:not(.dark-mode) .v21-mission-card,
+html[data-v20-theme="sepia"]:not(.dark-mode) .v21-hub-card {
+  background: #fdfaf3 !important;
+  border-color: #e4d7bf !important;
+}
+html[data-v20-theme="sepia"]:not(.dark-mode) .v21-resume-btn,
+html[data-v20-theme="sepia"]:not(.dark-mode) .v21-task-row,
+html[data-v20-theme="sepia"]:not(.dark-mode) .v21-hub-tile {
+  background: #f7f0e2 !important;
+  border-color: #e2d4bc !important;
+  color: #2c2117 !important;
+}
+
+/* OLED dark theme overrides for v21 cards */
+html[data-v20-theme="oled"] .v21-mission-card,
+html[data-v20-theme="oled"] .v21-hub-card {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+html[data-v20-theme="oled"] .v21-resume-btn,
+html[data-v20-theme="oled"] .v21-task-row,
+html[data-v20-theme="oled"] .v21-hub-tile {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+html[data-v20-theme="oled"] .v21-task-row.done {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+}

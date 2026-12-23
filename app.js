@@ -3625,37 +3625,116 @@ function renderKnowledgeLab() {
 const box = document.getElementById('kl-content');
 if (!box) return;
 const t = state.klTab || 'bio';
-if (t === 'bio' || t === 'books' || t === 'quotes') {
-box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${THINKERS_DATA.map(tk => `<div class="bg-white rounded-2xl border border-teal-100 p-4 shadow-xs space-y-1.5 text-xs">
-<div class="font-extrabold text-sm text-teal-950">${escapeHtml(tk.name)} <span class="text-[10px] px-2 py-0.5 rounded bg-teal-100 text-teal-800">${escapeHtml(tk.field)}</span></div>
-<div><strong>অবদান/জীবনী:</strong> ${escapeHtml(tk.theory)}</div>
-<div><strong>বিখ্যাত গ্রন্থ:</strong> ${escapeHtml(tk.books)}</div>
-<div class="p-2 rounded bg-amber-50 border border-amber-100 text-amber-950"><strong>উক্তি:</strong> "${escapeHtml(tk.quote)}"</div>
+if (t === 'bio') {
+box.innerHTML = `<div class="bg-white rounded-2xl border-2 border-teal-100 p-4 shadow-sm mb-3">
+<h3 class="text-sm sm:text-base font-extrabold text-teal-950">👤 শিক্ষাবিদ ও মনোবিজ্ঞানীদের জীবনী ও মূল অবদান</h3>
+<p class="text-xs text-slate-600 mt-0.5">প্রতিটি মনীষীর শিক্ষাদর্শন, মনোবৈজ্ঞানিক তত্ত্ব ও প্রধান অবদান একনজরে।</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${THINKERS_DATA.map((tk, idx) => `<div class="bg-white rounded-2xl border border-teal-100 p-4 shadow-xs space-y-1.5 text-xs">
+<div class="flex items-center justify-between gap-2"><span class="font-extrabold text-sm text-teal-950">${idx + 1}. ${escapeHtml(tk.name)}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold whitespace-nowrap">${escapeHtml(tk.field)}</span></div>
+<div class="text-slate-700 leading-relaxed"><strong>মূল অবদান ও তত্ত্ব:</strong> ${escapeHtml(tk.theory)}</div>
+</div>`).join('')}</div>`;
+} else if (t === 'books') {
+const extraBooks = [
+{ book: 'The Republic, Laws', author: 'প্লেটো (Plato)', field: 'ভাববাদ' },
+{ book: 'Emile, The Social Contract', author: 'জ্যাঁ জ্যাক রুশো (Rousseau)', field: 'প্রকৃতিবাদ' },
+{ book: 'Democracy and Education, School and Society', author: 'জন ডিউই (John Dewey)', field: 'প্রয়োগবাদ' },
+{ book: 'The Education of Man', author: 'ফ্রেডরিখ ফ্রয়েবেল (Froebel)', field: 'কিন্ডারগার্টেন' },
+{ book: 'The Absorbent Mind, The Montessori Method', author: 'মারিয়া মন্তেসরি', field: 'শিশুকেন্দ্রিক শিক্ষা' },
+{ book: 'Pedagogy of the Oppressed', author: 'পাওলো ফ্রেইরে (Paulo Freire)', field: 'সমালোচনামূলক শিক্ষাবিজ্ঞান' },
+{ book: 'Deschooling Society', author: 'ইভান ইলিচ (Ivan Illich)', field: 'সমাজতাত্ত্বিক শিক্ষা' },
+{ book: 'Educational Psychology, Animal Intelligence', author: 'ই. এল. থর্নডাইক', field: 'শিখনতত্ত্ব' },
+{ book: 'The Behavior of Organisms, Beyond Freedom and Dignity', author: 'বি. এফ. স্কিনার', field: 'সক্রিয় অনুবর্তন' },
+{ book: 'Mind in Society, Thought and Language', author: 'লেভ ভাইগটস্কি', field: 'সামাজিক নির্মিতিবাদ' },
+{ book: 'Taxonomy of Educational Objectives', author: 'বেঞ্জামিন ব্লুম', field: 'মূল্যায়ন ও উদ্দেশ্য' },
+{ book: 'Frames of Mind (1983)', author: 'হাওয়ার্ড গার্ডনার', field: 'বহুমুখী বুদ্ধি' },
+{ book: 'Emotional Intelligence (1995)', author: 'ড্যানিয়েল গোলম্যান', field: 'প্রাক্ষোভিক বুদ্ধি' },
+{ book: 'গীতাঞ্জলি, শিক্ষার হেরফের, তোতাকাহিনী', author: 'রবীন্দ্রনাথ ঠাকুর', field: 'ভারতীয় শিক্ষাদর্শন' },
+{ book: 'বর্ণপরিচয়, বোধোদয়, কথামালা', author: 'ঈশ্বরচন্দ্র বিদ্যাসাগর', field: 'বাংলার নবজাগরণ' },
+{ book: 'The Life Divine, Essays on the Gita', author: 'শ্রীঅরবিন্দ', field: 'পূর্ণাঙ্গ শিক্ষা' }
+];
+const thinkerBooks = THINKERS_DATA.filter(tk => tk.books && tk.books.trim()).map(tk => ({ book: tk.books, author: tk.name, field: tk.field }));
+const seenA = new Set(thinkerBooks.map(x => x.author.toLowerCase()));
+const mergedBooks = [...thinkerBooks, ...extraBooks.filter(x => !seenA.has(x.author.toLowerCase()))];
+box.innerHTML = `<div class="bg-white rounded-2xl border-2 border-indigo-100 p-4 shadow-sm overflow-x-auto text-xs">
+<h3 class="text-sm sm:text-base font-extrabold text-indigo-950 mb-1">📚 বিখ্যাত গ্রন্থ ও লেখক ভান্ডার (${mergedBooks.length}টি এন্ট্রি)</h3>
+<p class="text-slate-600 mb-3">SLST ও SI/S পরীক্ষায় সরাসরি কমন আসা বই-লেখক জুটি।</p>
+<table class="w-full border-collapse border border-slate-200 text-left">
+<thead class="bg-indigo-700 text-white"><tr><th class="p-2 border">#</th><th class="p-2 border">বিখ্যাত গ্রন্থসমূহ</th><th class="p-2 border">লেখক / শিক্ষাবিদ</th><th class="p-2 border">বিষয়ক্ষেত্র</th></tr></thead>
+<tbody>${mergedBooks.map((b, i) => `<tr class="${i % 2 ? 'bg-slate-50' : ''} border-b"><td class="p-2 border font-mono text-slate-500">${i + 1}</td><td class="p-2 border font-bold text-indigo-900">${escapeHtml(b.book)}</td><td class="p-2 border font-bold text-slate-800">${escapeHtml(b.author)}</td><td class="p-2 border text-slate-600">${escapeHtml(b.field)}</td></tr>`).join('')}</tbody>
+</table></div>`;
+} else if (t === 'quotes') {
+const qList = THINKERS_DATA.filter(tk => tk.quote && tk.quote.trim()).map(tk => ({ quote: tk.quote, author: tk.name, field: tk.field }));
+const extraQuotes = (typeof DEFINITIONS_DATA !== 'undefined' ? DEFINITIONS_DATA : []).filter(d => d.term && d.term.includes('—')).slice(0, 20).map(d => ({ quote: d.def, author: d.term.split('—')[1].replace(/\)$/,'').trim(), field: d.term.split('—')[0].trim() }));
+const allQuotes = [...qList, ...extraQuotes];
+box.innerHTML = `<div class="bg-white rounded-2xl border-2 border-amber-200 p-4 shadow-sm mb-3">
+<h3 class="text-sm sm:text-base font-extrabold text-amber-950">💬 বিখ্যাত শিক্ষামূলক উক্তি ভল্ট (${allQuotes.length}টি উক্তি)</h3>
+<p class="text-xs text-slate-600 mt-0.5">পরীক্ষায় "কে বলেছেন?" ধরনের প্রশ্নের জন্য সরাসরি উক্তি ও প্রবক্তা।</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${allQuotes.map((item, idx) => `<div class="bg-white rounded-2xl border-l-4 border-amber-500 p-4 shadow-xs space-y-2 text-xs">
+<div class="text-sm font-bold text-slate-900 leading-relaxed">“${escapeHtml(item.quote)}”</div>
+<div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100"><span class="font-extrabold text-amber-800">— ${escapeHtml(item.author)}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">${escapeHtml(item.field)}</span></div>
 </div>`).join('')}</div>`;
 } else if (t === 'compare') {
 box.innerHTML = `<div class="bg-white rounded-2xl border-2 border-teal-100 p-4 shadow-sm overflow-x-auto text-xs">
 <h3 class="text-sm font-extrabold text-teal-950 mb-2">📊 প্রধান শিক্ষাতত্ত্ব ও দর্শনের তুলনামূলক ছক</h3>
 <table class="w-full border-collapse border border-slate-200 text-left">
-<thead class="bg-teal-600 text-white"><tr><th class="p-2 border">তত্ত্ব / দর্শন</th><th class="p-2 border">প্রবক্তা</th><th class="p-2 border">মূল বক্তব্য</th><th class="p-2 border">শ্রেণিকক্ষে প্রয়োগ</th></tr></thead>
+<thead class="bg-teal-600 text-white"><tr><th class="p-2 border">তত্ত্ব / দর্শন</th><th class="p-2 border">প্রবক্তা</th><th class="p-2 border">মূল বক্তব্য ও পার্থক্য</th></tr></thead>
 <tbody>
-<tr><td class="p-2 border font-bold">ভাববাদ বনাম প্রকৃতিবাদ</td><td class="p-2 border">প্লেটো vs রুশো</td><td class="p-2 border">আত্মোপলব্ধি vs প্রকৃতি অনুসরণ</td><td class="p-2 border">শিক্ষক মুখ্য vs শিশু মুখ্য</td></tr>
-<tr class="bg-slate-50"><td class="p-2 border font-bold">প্রাচীন vs সক্রিয় অনুবর্তন</td><td class="p-2 border">প্যাভলভ vs স্কিনার</td><td class="p-2 border">উদ্দীপক (S) আগে vs প্রতিক্রিয়া (R) আগে</td><td class="p-2 border">অভ্যাস গঠন vs প্রোগ্রামড লার্নিং</td></tr>
-<tr><td class="p-2 border font-bold">জ্ঞানমূলক vs সামাজিক নির্মিতিবাদ</td><td class="p-2 border">পিঁয়াজে vs ভাইগটস্কি</td><td class="p-2 border">বয়সভিত্তিক স্ব-নির্মাণ vs সমাজ-ভাষা-ZPD</td><td class="p-2 border">আবিষ্কার শিখন vs Scaffolding ও পিয়ার লার্নিং</td></tr>
+<tr><td class="p-2 border font-bold">ভাববাদ বনাম প্রকৃতিবাদ</td><td class="p-2 border">প্লেটো vs রুশো</td><td class="p-2 border">আত্মোপলব্ধি ও শাশ্বত মূল্যবোধ vs প্রকৃতির কোলে স্বাধীন আত্মবিকাশ</td></tr>
+<tr class="bg-slate-50"><td class="p-2 border font-bold">প্রাচীন vs সক্রিয় অনুবর্তন</td><td class="p-2 border">প্যাভলভ vs স্কিনার</td><td class="p-2 border">উদ্দীপক-কেন্দ্রিক (S-Type) vs প্রতিক্রিয়া ও রিইনফোর্সমেন্ট-কেন্দ্রিক (R-Type)</td></tr>
+<tr><td class="p-2 border font-bold">জ্ঞানমূলক vs সামাজিক নির্মিতিবাদ</td><td class="p-2 border">পিঁয়াজে vs ভাইগটস্কি</td><td class="p-2 border">বয়সভিত্তিক ৪টি স্তর ও স্কিমা vs সমাজ, ভাষা, ZPD ও স্ক্যাফোল্ডিং</td></tr>
 </tbody>
 </table>
 </div>`;
-} else if (t === 'comm' || t === 'policy') {
+} else if (t === 'comm') {
+const isPolicyRow = (r) => /(NPE|NEP|NCF|RTE|POA|নীতি|Policy|অধিকার আইন|সংশোধনী|PARAKH|PM SHRI|NIPUN)/i.test((r[1] || '') + ' ' + (r[2] || ''));
+const commRows = TIMELINE_DATA.filter(r => !isPolicyRow(r));
 box.innerHTML = `<div class="bg-white rounded-2xl border-2 border-teal-100 p-4 shadow-sm overflow-x-auto text-xs">
-<table class="w-full text-left">${TIMELINE_DATA.map(r => `<tr class="border-b"><td class="py-2 pr-3 font-mono font-bold text-teal-700 whitespace-nowrap">${escapeHtml(r[0])}</td><td class="py-2 pr-3 font-bold">${escapeHtml(r[1])}</td><td class="py-2 text-slate-700">${escapeHtml(r[2])}</td></tr>`).join('')}</table>
-</div>`;
+<h3 class="text-sm sm:text-base font-extrabold text-teal-950 mb-1">🏛️ ভারতীয় শিক্ষা কমিশন ও কমিটিসমূহের ইতিহাস (${commRows.length}টি মাইলফলক)</h3>
+<p class="text-slate-600 mb-3">সনদ আইন (১৮১৩), মেকলে, উড, হান্টার, স্যাডলার থেকে রাধাকৃষ্ণণ, মুদালিয়ার, কোঠারি ও যশপাল কমিটি।</p>
+<table class="w-full border-collapse border border-slate-200 text-left">
+<thead class="bg-teal-700 text-white"><tr><th class="p-2 border whitespace-nowrap">সাল</th><th class="p-2 border">কমিশন / কমিটি / সনদ</th><th class="p-2 border">মূল সুপারিশ ও গুরুত্ব</th></tr></thead>
+<tbody>${commRows.map((r, i) => `<tr class="${i % 2 ? 'bg-slate-50' : ''} border-b"><td class="p-2 border font-mono font-bold text-teal-700 whitespace-nowrap">${escapeHtml(r[0])}</td><td class="p-2 border font-extrabold text-slate-900">${escapeHtml(r[1])}</td><td class="p-2 border text-slate-700 leading-relaxed">${escapeHtml(r[2])}</td></tr>`).join('')}</tbody>
+</table></div>`;
+} else if (t === 'policy') {
+const isPolicyRow = (r) => /(NPE|NEP|NCF|RTE|POA|নীতি|Policy|অধিকার আইন|সংশোধনী|PARAKH|PM SHRI|NIPUN)/i.test((r[1] || '') + ' ' + (r[2] || ''));
+const policyRows = TIMELINE_DATA.filter(r => isPolicyRow(r));
+const corePolicies = [
+['১৯৬৮', 'প্রথম জাতীয় শিক্ষানীতি (NPE 1968)', 'কোঠারি কমিশনের সুপারিশে প্রণীত; ১০+২+৩ কাঠামো, ত্রি-ভাষা সূত্র ও GDP-র ৬% ব্যয়ের লক্ষ্য।'],
+['১৯৮৬', 'দ্বিতীয় জাতীয় শিক্ষানীতি (NPE 1986)', 'অপারেশন ব্ল্যাকবোর্ড, নবোদয় বিদ্যালয়, DIET, মুক্ত বিশ্ববিদ্যালয় ও নারীর ক্ষমতায়নে গুরুত্ব।'],
+['১৯৯২', 'সংশোধিত কর্মপরিকল্পনা (POA 1992)', 'আচার্য রামমূর্তি ও জনার্দন রেড্ডি কমিটির সুপারিশে NPE 1986-এর বাস্তবায়ন সংশোধন।'],
+['২০০৫', 'জাতীয় পাঠ্যক্রম কাঠামো (NCF 2005)', 'নির্মিতিবাদ (Constructivism), বোঝা ছাড়া শিখন ও মুখস্থবিদ্যার বদলে অভিজ্ঞতাভিত্তিক শিক্ষা।'],
+['২০০৯', 'শিক্ষার অধিকার আইন (RTE Act 2009)', '৬–১৪ বছরের শিশুদের অবৈতনিক ও বাধ্যতামূলক শিক্ষা (ধারা ২১A); ১ এপ্রিল ২০১০ থেকে কার্যকর।'],
+['২০২০', 'জাতীয় শিক্ষানীতি (NEP 2020)', 'কস্তুরীরঙ্গন কমিটি; ৫+৩+৩+৪ কাঠামো, FLN (নিপুণ ভারত), PARAKH, ABC, ৪ বছরের ITEP ও বহুমুখী প্রবেশ-প্রস্থান।'],
+['২০২২–২৩', 'NCF-FS 2022 ও NCF-SE 2023', 'পঞ্চকোষ বিকাশ (Foundational Stage) এবং মাধ্যমিক স্তরে সেমিস্টার ও আন্তঃবিষয়ক পাঠ্যক্রম।'],
+['২০২৩', 'পশ্চিমবঙ্গ রাজ্য শিক্ষানীতি (WB SEP 2023)', '৫+৪+২+২ কাঠামো, ৩-ভাষা নীতি (বাংলা অগ্রাধিকার), একাদশ-দ্বাদশে সেমিস্টার সিস্টেম ও স্নাতকে ৪ বছরের অনার্স।']
+];
+const seenY = new Set(corePolicies.map(x => x[0]));
+const mergedPolicies = [...corePolicies, ...policyRows.filter(r => !seenY.has(r[0]))];
+box.innerHTML = `<div class="space-y-3">
+<div class="bg-white rounded-2xl border-2 border-purple-100 p-4 shadow-sm overflow-x-auto text-xs">
+<h3 class="text-sm sm:text-base font-extrabold text-purple-950 mb-1">📜 জাতীয় ও রাজ্য শিক্ষানীতি, পাঠ্যক্রম কাঠামো ও আইন (${mergedPolicies.length}টি)</h3>
+<p class="text-slate-600 mb-3">NPE 1968, NPE 1986, POA 1992, NCF 2005, RTE 2009, NEP 2020 ও WB State Education Policy 2023।</p>
+<table class="w-full border-collapse border border-slate-200 text-left">
+<thead class="bg-purple-700 text-white"><tr><th class="p-2 border whitespace-nowrap">সাল</th><th class="p-2 border">শিক্ষানীতি / আইন / কাঠামো</th><th class="p-2 border">মূল বৈশিষ্ট্য ও সংস্কার</th></tr></thead>
+<tbody>${mergedPolicies.map((r, i) => `<tr class="${i % 2 ? 'bg-slate-50' : ''} border-b"><td class="p-2 border font-mono font-bold text-purple-700 whitespace-nowrap">${escapeHtml(r[0])}</td><td class="p-2 border font-extrabold text-slate-900">${escapeHtml(r[1])}</td><td class="p-2 border text-slate-700 leading-relaxed">${escapeHtml(r[2])}</td></tr>`).join('')}</tbody>
+</table></div>
+<div class="bg-white rounded-2xl border border-indigo-100 p-4 shadow-sm text-xs">
+<h4 class="font-extrabold text-indigo-950 mb-2">⚡ একনজরে তুলনা: NPE 1986 vs NEP 2020 vs WB SEP 2023</h4>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="font-extrabold text-slate-900">NPE 1986</div><div class="text-slate-700 mt-1">কাঠামো: ১০+২+৩ • অপারেশন ব্ল্যাকবোর্ড • DIET • নবোদয় বিদ্যালয়</div></div>
+<div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><div class="font-extrabold text-indigo-900">NEP 2020</div><div class="text-slate-700 mt-1">কাঠামো: ৫+৩+৩+৪ • PARAKH • ABC • HECI • ITEP (৪ বছর)</div></div>
+<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-900">WB SEP 2023</div><div class="text-slate-700 mt-1">কাঠামো: ৫+৪+২+২ • XI-XII সেমিস্টার • বাংলা বাধ্যতামূলক অগ্রাধিকার</div></div>
+</div></div></div>`;
 } else if (t === 'terms') {
-box.innerHTML = `<div class="space-y-2.5">${DEFINITIONS_DATA.map(d => `<div class="bg-white rounded-2xl border-l-4 border-teal-600 p-3.5 text-xs sm:text-sm shadow-xs"><strong>${escapeHtml(d.term)}:</strong> ${escapeHtml(d.def)}</div>`).join('')}</div>`;
+box.innerHTML = `<div class="space-y-2.5">${DEFINITIONS_DATA.map(d => `<div class="bg-white rounded-2xl border-l-4 border-teal-600 p-3.5 text-xs sm:text-sm shadow-xs"><div class="font-extrabold text-teal-950">${escapeHtml(d.term)}</div><div class="text-slate-700 mt-1 leading-relaxed">${escapeHtml(d.def)}</div></div>`).join('')}</div>`;
 } else {
 box.innerHTML = `<div class="bg-white rounded-2xl border-2 border-teal-100 p-4 shadow-sm space-y-2 text-xs sm:text-sm">
 <h3 class="font-extrabold text-teal-950">📐 শিক্ষামূলক সূত্র ও ডায়াগ্রাম সমূহ</h3>
 <p>• <strong>IQ সূত্র:</strong> (MA / CA) × 100 | <strong>Z-Score:</strong> (X − Mean) / SD | <strong>T-Score:</strong> 50 + 10Z</p>
 <p>• <strong>Mode:</strong> 3 Median − 2 Mean | <strong>QD:</strong> (Q₃ − Q₁)/2 | <strong>4 SD = 6 QD</strong> | <strong>Spearman ρ:</strong> 1 − [6ΣD² / N(N²−1)]</p>
-<button onclick="switchMode('statprac')" class="btn-3d btn-3d-emerald px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">📐 সব চিত্রসহ রাশিবিজ্ঞান ল্যাব খুলুন</button>
+<button onclick="switchMode('statprac')" class="btn-3d btn-3d-emerald px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold cursor-pointer">📐 রাশিবিজ্ঞান ল্যাব খুলুন</button>
 </div>`;
 }
 }
