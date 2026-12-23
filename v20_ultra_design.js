@@ -26,6 +26,7 @@
     const isDark = valid === 'oled';
     document.documentElement.classList.toggle('dark-mode', isDark);
     if (document.body) document.body.classList.toggle('v13-dark', isDark);
+    if (typeof state !== 'undefined') state.darkMode = isDark;
     syncV13DarkPref(isDark);
     try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
     document.querySelectorAll('.v20-swatch').forEach((btn) => {
@@ -156,179 +157,10 @@
   }
   window.renderV20BentoBar = upgradeBentoVault;
 
-
-  /* ==================== v21 DASHBOARD PRO (#1 MISSION + #3 3-SECTION HUB) ==================== */
-  const MISSION_KEY = 'wbslst_v21_mission';
-  const SI_SAVE_KEY = 'si_schools_read_progress_v1';
-
-  function getTodayKey() {
-    const d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-
-  function loadMissionState() {
-    const today = getTodayKey();
-    try {
-      const raw = localStorage.getItem(MISSION_KEY);
-      if (raw) {
-        const obj = JSON.parse(raw);
-        if (obj && obj.date === today && obj.done) return obj;
-      }
-    } catch (e) {}
-    return { date: today, done: { mcq: false, blaster: false, drill: false } };
-  }
-
-  function saveMissionState(m) {
-    try { localStorage.setItem(MISSION_KEY, JSON.stringify(m)); } catch (e) {}
-  }
-
-  window.v21ToggleMission = function (key) {
-    const m = loadMissionState();
-    m.done[key] = !m.done[key];
-    saveMissionState(m);
-    renderV21DashboardPro();
-  };
-
-  function getSiReadSummary() {
-    try {
-      const raw = localStorage.getItem(SI_SAVE_KEY);
-      if (raw) {
-        const s = JSON.parse(raw);
-        if (s && s.page) return 'পৃষ্ঠা ' + s.page + ' (' + (s.pct || 0) + '% পড়া)';
-      }
-    } catch (e) {}
-    return 'মূল বই + -১/৩ মক খুলুন';
-  }
-
-  function renderV21DashboardPro() {
-    const homeView = document.getElementById('home-view');
-    if (!homeView) return;
-
-    const m = loadMissionState();
-    const doneCount = ['mcq', 'blaster', 'drill'].filter((k) => m.done[k]).length;
-    const qTotal = (typeof QUESTIONS !== 'undefined' && QUESTIONS.length) ? QUESTIONS.length : 2450;
-    const curQ = (typeof state !== 'undefined' && typeof state.practiceIdx === 'number') ? Math.min(qTotal, state.practiceIdx + 1) : 1;
-    const siInfo = getSiReadSummary();
-
-    let missionBox = document.getElementById('v21-mission-card');
-    if (!missionBox) {
-      missionBox = document.createElement('div');
-      missionBox.id = 'v21-mission-card';
-      missionBox.className = 'v21-mission-card';
-      const bento = document.getElementById('v18-exam-hit-bar');
-      if (bento && bento.nextSibling) homeView.insertBefore(missionBox, bento.nextSibling);
-      else homeView.appendChild(missionBox);
-    }
-
-    missionBox.innerHTML = `
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="text-xs sm:text-sm font-extrabold text-indigo-950">⏩ যেখান থেকে শেষ করেছিলেন</div>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Continue</span>
-          </div>
-          <button type="button" onclick="switchMode('practice')" class="v21-resume-btn">
-            <div>
-              <div class="text-xs font-extrabold text-slate-900">📚 অনুশীলন চালিয়ে যান</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">সর্বশেষ অবস্থান: প্রশ্ন নং ${curQ} / ${qTotal}</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shrink-0">চালান ▶</span>
-          </button>
-          <button type="button" onclick="openSiSModal()" class="v21-resume-btn">
-            <div>
-              <div class="text-xs font-extrabold text-slate-900">📘 SI/S মূল বই ও প্র্যাকটিস</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">${siInfo}</div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-extrabold shrink-0">খুলুন ↗</span>
-          </button>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="text-xs sm:text-sm font-extrabold text-emerald-950">🎯 আজকের ডেইলি মিশন</div>
-            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${doneCount === 3 ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800'}">${doneCount}/3 ${doneCount === 3 ? '✅ সম্পন্ন!' : 'টার্গেট'}</span>
-          </div>
-          <div class="space-y-1.5">
-            <div class="v21-task-row ${m.done.mcq ? 'done' : ''}">
-              <label class="flex items-center gap-2 cursor-pointer flex-1">
-                <input type="checkbox" ${m.done.mcq ? 'checked' : ''} onchange="v21ToggleMission('mcq')" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-                <span class="v21-task-label font-bold text-slate-800">২০টি MCQ অনুশীলন করুন</span>
-              </label>
-              <button type="button" onclick="switchMode('practice')" class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10.5px] font-extrabold cursor-pointer">যান</button>
-            </div>
-            <div class="v21-task-row ${m.done.blaster ? 'done' : ''}">
-              <label class="flex items-center gap-2 cursor-pointer flex-1">
-                <input type="checkbox" ${m.done.blaster ? 'checked' : ''} onchange="v21ToggleMission('blaster')" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-                <span class="v21-task-label font-bold text-slate-800">১টি ৫-মিনিট Blaster কুইজ</span>
-              </label>
-              <button type="button" onclick="openV19KL('v19_blaster')" class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10.5px] font-extrabold cursor-pointer">যান</button>
-            </div>
-            <div class="v21-task-row ${m.done.drill ? 'done' : ''}">
-              <label class="flex items-center gap-2 cursor-pointer flex-1">
-                <input type="checkbox" ${m.done.drill ? 'checked' : ''} onchange="v21ToggleMission('drill')" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-                <span class="v21-task-label font-bold text-slate-800">১টি Numerical Drill / SI/S পাতা</span>
-              </label>
-              <button type="button" onclick="openV18StatDrill()" class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10.5px] font-extrabold cursor-pointer">যান</button>
-            </div>
-          </div>
-        </div>
-      </div>`;
-
-    let hubBox = document.getElementById('v21-hub-sections');
-    if (!hubBox) {
-      hubBox = document.createElement('div');
-      hubBox.id = 'v21-hub-sections';
-      hubBox.className = 'grid grid-cols-1 md:grid-cols-3 gap-3';
-      homeView.appendChild(hubBox);
-    }
-
-    hubBox.innerHTML = `
-      <div class="v21-hub-card space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-rose-900">🔥 দৈনিক প্র্যাকটিস ও মক</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Practice</span>
-        </div>
-        <div class="space-y-1.5">
-          <button type="button" onclick="switchMode('practice')" class="v21-hub-tile"><span>📚 অনুশীলন ব্যাংক (২,৪৫০)</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="startNewMockAndOpen()" class="v21-hub-tile"><span>🎯 ৬০ নম্বরের মক টেস্ট</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('slst3')" class="v21-hub-tile"><span>🔥 ৩য় SLST স্পেশাল (৫০০)</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('revision')" class="v21-hub-tile"><span>⚡ রিভিশন, A&R ও ট্র্যাপ</span><span class="text-slate-400">›</span></button>
-        </div>
-      </div>
-
-      <div class="v21-hub-card space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-teal-900">📚 পড়া, নোটস ও ল্যাব</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">Study</span>
-        </div>
-        <div class="space-y-1.5">
-          <button type="button" onclick="switchMode('notes')" class="v21-hub-tile"><span>📖 ১০ ইউনিটের নোটস</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('pyq')" class="v21-hub-tile"><span>📜 ২০১৬ ও ২০২৫ PYQ</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('knowledgelab')" class="v21-hub-tile"><span>📚 Knowledge Lab (১৬ ট্যাব)</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('statprac')" class="v21-hub-tile"><span>📐 রাশিবিজ্ঞান ও Drill ল্যাব</span><span class="text-slate-400">›</span></button>
-        </div>
-      </div>
-
-      <div class="v21-hub-card space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-indigo-900">🏆 Rank-Decider ও SI/S</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Exam-Hit</span>
-        </div>
-        <div class="space-y-1.5">
-          <button type="button" onclick="openSiSModal()" class="v21-hub-tile"><span>📘 SI/S মূল বই ও -১/৩ মক</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="openV19KL('v19_keywords')" class="v21-hub-tile"><span>🔑 ১৪৮ কীওয়ার্ড ট্রিগার</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('interview')" class="v21-hub-tile"><span>🎤 ইন্টারভিউ ও কেস-স্টাডি</span><span class="text-slate-400">›</span></button>
-          <button type="button" onclick="switchMode('aiassist')" class="v21-hub-tile"><span>🤖 AI Education Suite</span><span class="text-slate-400">›</span></button>
-        </div>
-      </div>`;
-  }
-  window.renderV21DashboardPro = renderV21DashboardPro;
-
   function bootV20() {
     syncAllPostPackCounters();
     wrapHeaderDarkToggle();
     upgradeBentoVault();
-    renderV21DashboardPro();
   }
 
   if (document.readyState === 'loading') {
