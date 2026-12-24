@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; frame-src 'self'; object-src 'none'; base-uri 'self';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, Topper Mastery Lab, Cloud Sync, PR Search and Offline PWA Tools." />
   <meta name="theme-color" content="#0B1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=22" />
+  <link rel="manifest" href="/PR-SLST-EDUCATION/manifest.json?v=23" />
   <link rel="icon" type="image/png" sizes="192x192" href="/PR-SLST-EDUCATION/icon-192.png" />
   <link rel="apple-touch-icon" href="/PR-SLST-EDUCATION/icon-192.png" />
   <title>প্রসেনজিৎ রায় — WBSLST Education (Code-10) ৩,০২৫ MCQ কুইজ</title>
@@ -474,9 +474,10 @@
     }
 
   </style>
-  <link rel="stylesheet" href="./v13_upgrade.css?v=22" />
-<link rel="stylesheet" href="./v20_ultra_design.css?v=22" />
-  <link rel="preload" href="./app.js?v=22" as="script" />
+  <link rel="stylesheet" href="./v13_upgrade.css?v=23" />
+<link rel="stylesheet" href="./v20_ultra_design.css?v=23" />
+  <link rel="stylesheet" href="./enterprise/ui_perf.css?v=23" />
+  <link rel="preload" href="./app.js?v=23" as="script" />
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
   <a href="#home-view" class="v13-skip-link">মূল বিষয়ে যান</a>
@@ -1291,7 +1292,7 @@
         <div id="hs-panel-qa" class="hidden p-4 sm:p-6 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <h3 id="hs-qa-heading" class="text-sm font-extrabold text-emerald-700 flex items-center gap-1.5"></h3>
-            <button id="hs-ans-toggle" onclick="toggleHsAns()" class="hidden px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-extrabold text-indigo-700 cursor-pointer transition"></button>
+            <button id="hs-ans-toggle" onclick="toggleHsAns()" aria-label="উত্তর দেখুন বা লুকান" class="hidden px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-extrabold text-indigo-700 cursor-pointer transition"></button>
           </div>
           <div id="hs-sem-questions" class="space-y-2.5"></div>
         </div>
@@ -1798,7 +1799,7 @@
     <p class="font-semibold text-slate-700 mb-0.5">© প্রসেনজিৎ রায় — WBSLST Education (Code-10) কুইজ পোর্টাল (কপি-সুরক্ষিত)</p>
     <p>
       পাঠ্যক্রম ও পরীক্ষার কাঠামো:
-      <a href="http://wbssceducation.blogspot.com/p/blog-page_35.html" target="_blank" rel="noopener" class="text-indigo-600 font-semibold hover:underline">WBSSC SLST Education সিলেবাস</a> •
+      <a href="https://wbssceducation.blogspot.com/p/blog-page_35.html" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">WBSSC SLST Education সিলেবাস</a> •
       <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener" class="text-indigo-600 font-semibold hover:underline">৬০ MCQ ও ৯০ মিনিট কাঠামো</a>
     </p>
   </footer>
@@ -2494,7 +2495,7 @@
             <button onclick="downloadFullBackupJson()" class="py-2 rounded-xl bg-white border border-slate-300 hover:border-indigo-400 text-slate-800 text-xs font-bold cursor-pointer transition">📥 ব্যাকআপ ডাউনলোড</button>
             <label class="py-2 rounded-xl bg-white border border-slate-300 hover:border-emerald-400 text-slate-800 text-xs font-bold cursor-pointer transition text-center">
               📤 ফাইল থেকে রিস্টোর
-              <input type="file" accept=".json" onchange="restoreFullBackupJson(this)" class="hidden" />
+              <input type="file" accept=".json" aria-label="সম্পূর্ণ ব্যাকআপ JSON ফাইল নির্বাচন করুন" onchange="restoreFullBackupJson(this)" class="hidden" />
             </label>
           </div>
         </div>
@@ -2576,7 +2577,7 @@
     </div>
   </div>
 
-  <script src="./app.js?v=22" defer></script>
+  <script src="./app.js?v=23" defer></script>
   <!-- Smart Back-to-Top Floating Button -->
   <button id="pro-scroll-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে যান" class="hidden fixed bottom-20 md:bottom-6 left-4 z-40 w-10 h-10 rounded-2xl bg-slate-900/90 hover:bg-indigo-600 text-white shadow-lg border border-white/15 flex items-center justify-center text-sm font-extrabold cursor-pointer transition no-print" title="একদম উপরে যান">↑</button>
 
@@ -2623,7 +2624,7 @@
       if (loading) loading.classList.add('hidden');
       iframe.setAttribute('data-loaded', '1');
     };
-    iframe.src = './si_schools_textbook.html?v=22';
+    iframe.src = './si_schools_textbook.html?v=23';
   };
   window.closeSiSModal = function() {
     const modal = document.getElementById('si-s-modal');
@@ -2638,21 +2639,30 @@
   });
 })();
 </script>
-  <script src="./v15_content_pack.js?v=22" defer></script>
-  <script src="./v18_exam_hit_pack.js?v=22" defer></script>
-  <script src="./v19_rank_decider_pack.js?v=22" defer></script>
-  <script src="./v13_upgrade.js?v=22" defer></script>
-  <script src="./v14_genius_trainer.js?v=22" defer></script>
-<script src="./v20_ultra_design.js?v=22" defer></script>
-<script src="./v22_security_pack.js?v=22" defer></script>
+  <script src="./v15_content_pack.js?v=23" defer></script>
+  <script src="./v18_exam_hit_pack.js?v=23" defer></script>
+  <script src="./v19_rank_decider_pack.js?v=23" defer></script>
+  <script src="./v24_question_setter_pack.js?v=24" defer></script>
+  <script src="./v13_upgrade.js?v=23" defer></script>
+  <script src="./v14_genius_trainer.js?v=23" defer></script>
+<script src="./v20_ultra_design.js?v=23" defer></script>
+<script src="./enterprise/core.js?v=23" defer></script>
+  <script src="./v22_security_pack.js?v=23" defer></script>
+  <script src="./enterprise/security.js?v=23" defer></script>
+  <script src="./enterprise/ebook_reader.js?v=23" defer></script>
   <script>
     window.addEventListener('message', function(e) {
       if (!e || !e.data || e.data.type !== 'SI_PROGRESS') return;
+      if (e.origin && window.location.origin && e.origin !== window.location.origin && e.origin !== 'null') return;
       var el = document.getElementById('si-s-header-progress');
       if (!el) return;
       var d = e.data;
-      var sec = d.section ? (' • ' + d.section) : '';
-      el.textContent = 'পৃষ্ঠা ' + d.page + ' / ' + d.totalPages + ' (' + d.pct + '% পড়া)' + sec;
+      var page = Math.max(0, parseInt(d.page, 10) || 0);
+      var total = Math.max(1, parseInt(d.totalPages, 10) || 1);
+      var pct = Math.min(100, Math.max(0, parseInt(d.pct, 10) || 0));
+      var cleanSec = d.section ? String(d.section).replace(/[\u0000-\u001F<>]/g, '').slice(0, 80) : '';
+      var sec = cleanSec ? (' • ' + cleanSec) : '';
+      el.textContent = 'পৃষ্ঠা ' + page + ' / ' + total + ' (' + pct + '% পড়া)' + sec;
     });
   </script>
 </body>

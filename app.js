@@ -1284,7 +1284,7 @@ box.innerHTML = '';
 state.customNotes.forEach(n => {
 const div = document.createElement('div');
 div.className = 'rounded-xl border border-teal-100 bg-teal-50/50 p-3 space-y-1';
-div.innerHTML = `<div class="flex items-center justify-between gap-2"><strong class="text-xs sm:text-sm text-teal-950">${n.title}</strong><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">${n.source}</span><button onclick="deleteCustomNote(${n.id})" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">মুছুন</button></div></div><p class="text-xs text-slate-700 whitespace-pre-line">${n.body}</p>`;
+div.innerHTML = `<div class="flex items-center justify-between gap-2"><strong class="text-xs sm:text-sm text-teal-950">${escapeHtml(n.title)}</strong><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-bold">${escapeHtml(n.source)}</span><button onclick="deleteCustomNote(${Number(n.id) || 0})" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">মুছুন</button></div></div><p class="text-xs text-slate-700 whitespace-pre-line">${escapeHtml(n.body)}</p>`;
 box.appendChild(div);
 });
 }
@@ -1485,7 +1485,7 @@ wrap.appendChild(label);
 box.appendChild(wrap);
 }
 }
-function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function escapeHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function getTodayStr() {
 const d = new Date();
 return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1633,7 +1633,9 @@ const raw = document.getElementById('cq-json-input').value.trim();
 const msg = document.getElementById('cq-json-msg');
 if (!raw) return;
 try {
-const parsed = JSON.parse(raw);
+const checked = (window.WBSLSTCore ? window.WBSLSTCore.safeJsonParse(raw) : { ok: true, data: JSON.parse(raw) });
+if (!checked.ok) throw new Error(checked.reason);
+const parsed = checked.data;
 const { added, skipped } = normalizeIncomingQuestions(parsed, 'JSON আমদানি');
 if (added.length > 0) {
 state.customQuestions = [...added, ...(state.customQuestions || [])];
@@ -2806,7 +2808,7 @@ matches.push({ type: `📘 XI-XII Sem ${sem.id}`, title: ol[0], sub: ol[1] });
 });
 });
 });
-NOTES.forEach(n => {
+(typeof NOTES_DATA !== 'undefined' ? NOTES_DATA : []).forEach(n => {
 const plain = String(n.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const idx = plain.toLowerCase().indexOf(q);
 if (idx !== -1) {
@@ -3408,7 +3410,10 @@ if (!file) return;
 const reader = new FileReader();
 reader.onload = (e) => {
 try {
-const data = JSON.parse(e.target.result);
+const checked = (window.WBSLSTCore ? window.WBSLSTCore.safeJsonParse(String(e.target.result || "")) : { ok: true, data: JSON.parse(e.target.result) });
+if (!checked.ok || !checked.data || typeof checked.data !== "object") throw new Error(checked.reason || "Invalid backup");
+if (window.WBSLSTSecurity) window.WBSLSTSecurity.createEmergencySnapshot();
+const data = checked.data;
 localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 loadState();
 applyDarkMode();
@@ -5578,7 +5583,7 @@ try { payload.main = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } 
 try { payload.nasa = JSON.parse(localStorage.getItem('wbslst_nasa_pro_v1') || 'null'); } catch (e) {}
 try { payload.extra = JSON.parse(localStorage.getItem('wbslst_extra_pro_v1') || 'null'); } catch (e) {}
 try { payload.notes = JSON.parse(localStorage.getItem('wbslst_personal_notes_v1') || 'null'); } catch (e) {}
-try { payload.prPrefs = JSON.parse(localStorage.getItem('wbslst_pr_studio_prefs_v1') || 'null'); } catch (e) {}
+try { payload.prPrefs = JSON.parse(localStorage.getItem('wbslst_pr_studio_prefs_v1') || 'null'); if (payload.prPrefs && payload.prPrefs.geminiKey) delete payload.prPrefs.geminiKey; } catch (e) {}
 return payload;
 }
 function applyFullSyncPayload(data) {
@@ -5648,7 +5653,10 @@ const reader = new FileReader();
 reader.onload = () => {
 const st = document.getElementById('cs-status');
 try {
-const parsed = JSON.parse(reader.result);
+const checked = (window.WBSLSTCore ? window.WBSLSTCore.safeJsonParse(String(reader.result || "")) : { ok: true, data: JSON.parse(reader.result) });
+if (!checked.ok) { if (st) st.textContent = "⛔ " + checked.reason; return; }
+if (window.WBSLSTSecurity) window.WBSLSTSecurity.createEmergencySnapshot();
+const parsed = checked.data;
 if (applyFullSyncPayload(parsed)) {
 if (st) st.textContent = '✅ ব্যাকআপ ফাইল থেকে সব ডেটা সফলভাবে রিস্টোর হয়েছে!';
 } else {

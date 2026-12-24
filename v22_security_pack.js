@@ -19,10 +19,17 @@
   const SESSION_TTL_MS = 30 * 60 * 1000;
   const BACKUP_KEYS = [
     'wbslst_prosenjit_quiz_v2',
+    'wbslst_v13_prefs_v1',
     'wbslst_v13_prefs',
     'wbslst_v20_theme',
     'si_schools_read_progress_v1',
-    'wbslst_nasa_pro_v1'
+    'wbslst_nasa_pro_v1',
+    'wbslst_personal_notes_v1',
+    'wbslst_extra_pro_v1',
+    'wbslst_pr_studio_prefs_v1',
+    'wbslst_genius_trainer_v14',
+    'wbpsc_si_25_mixed_v2',
+    'wbslst_ebook_pro_progress_v1'
   ];
 
   /* ---------- #10 Safe Security Audit Logger ---------- */
@@ -145,7 +152,11 @@
     BACKUP_KEYS.forEach((k) => {
       try {
         const val = localStorage.getItem(k);
-        if (val !== null) payload[k] = val;
+        if (val !== null) {
+          payload[k] = (k === 'wbslst_pr_studio_prefs_v1' && window.WBSLSTSecurity)
+            ? window.WBSLSTSecurity.scrubSensitiveFromPrPrefs(val)
+            : val;
+        }
       } catch (e) {}
     });
     return payload;
@@ -383,7 +394,7 @@
       <div id="v22-security-panel" class="bg-white rounded-2xl border-2 border-emerald-200 p-4 sm:p-5 space-y-4 shadow-sm text-xs sm:text-sm mt-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
           <div>
-            <div class="font-extrabold text-emerald-950 text-sm sm:text-base">🛡️ ফ্রন্টএন্ড সিকিউরিটি ও ভেরিফায়েড ব্যাকআপ (v22)</div>
+            <div class="font-extrabold text-emerald-950 text-sm sm:text-base">🛡️ এন্টারপ্রাইজ সিকিউরিটি ও ভেরিফায়েড ব্যাকআপ (v23)</div>
             <div class="text-xs text-slate-500">XSS ফিল্টার • CSP হেডার • SHA-256 চেকসাম ব্যাকআপ • পিন লক ও অডিট লগ</div>
           </div>
           <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${isHttps ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isHttps ? '🔒 HTTPS সুরক্ষিত' : '⚠️ লোকাল মোড'}</span>
@@ -406,7 +417,7 @@
             ${cfg.enabled
               ? `<div class="flex flex-wrap gap-1.5 pt-1">
                   <button type="button" onclick="v22LockNow()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold cursor-pointer">🔒 এখনই লক করুন</button>
-                  <button type="button" onclick="v22DisablePinLock(); renderSettingsView();" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">🔓 পিন লক বন্ধ করুন</button>
+                  <button type="button" onclick="(async()=>{const p=prompt('পিন লক বন্ধ করতে বর্তমান পিন দিন:');if(p===null)return;const r=await v22VerifyPinAttempt(p);if(r.ok){v22DisablePinLock();renderSettingsView();}else{const s=document.getElementById('v22-sec-status');if(s)s.textContent='⛔ '+r.reason;}})()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">🔓 পিন লক বন্ধ করুন</button>
                 </div>`
               : `<div class="flex items-center gap-1.5 pt-1">
                   <input id="v22-new-pin" type="password" inputmode="numeric" maxlength="8" placeholder="৪–৮ ডিজিট পিন" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold" />
@@ -421,7 +432,7 @@
         <details class="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
           <summary class="cursor-pointer font-extrabold text-xs text-slate-800">📋 সিকিউরিটি অডিট লগ (${logs.length}টি সাম্প্রতিক ইভেন্ট)</summary>
           <div class="mt-2 space-y-1 max-h-40 overflow-y-auto text-[11px] font-mono">
-            ${logs.length ? logs.map((l) => `<div class="p-1.5 rounded bg-white border border-slate-100"><span class="text-slate-400">${l.ts}</span> <strong class="text-indigo-700">[${l.type}]</strong> ${l.detail}</div>`).join('') : '<div class="text-slate-500">কোনো লগ নেই।</div>'}
+            ${logs.length ? logs.map((l) => { const esc = (window.WBSLSTCore && window.WBSLSTCore.escapeHtml) || (s => String(s||'').replace(/[&<>"']/g, '')); return `<div class="p-1.5 rounded bg-white border border-slate-100"><span class="text-slate-400">${esc(l.ts)}</span> <strong class="text-indigo-700">[${esc(l.type)}]</strong> ${esc(l.detail)}</div>`; }).join('') : '<div class="text-slate-500">কোনো লগ নেই।</div>'}
           </div>
           <button type="button" onclick="v22ClearSecurityLog()" class="mt-2 px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer">লগ পরিষ্কার করুন</button>
         </details>

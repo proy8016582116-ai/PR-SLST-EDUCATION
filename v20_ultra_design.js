@@ -12,12 +12,14 @@
   ];
 
   function syncV13DarkPref(isDark) {
-    try {
-      const raw = localStorage.getItem(V13_PREF_KEY);
-      const prefs = raw ? JSON.parse(raw) : {};
-      prefs.dark = !!isDark;
-      localStorage.setItem(V13_PREF_KEY, JSON.stringify(prefs));
-    } catch (e) {}
+    ['wbslst_v13_prefs_v1', V13_PREF_KEY].forEach(function (k) {
+      try {
+        const raw = localStorage.getItem(k);
+        const prefs = raw ? JSON.parse(raw) : {};
+        prefs.dark = !!isDark;
+        localStorage.setItem(k, JSON.stringify(prefs));
+      } catch (e) {}
+    });
   }
 
   function applyV20Theme(themeId) {
