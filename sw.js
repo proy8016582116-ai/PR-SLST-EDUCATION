@@ -1,5 +1,5 @@
 /* WBSLST Education Pro v23 Enterprise — Offline-First PWA Service Worker */
-const CACHE_NAME = 'wbslst-edu-pro-v24-enterprise';
+const CACHE_NAME = 'wbslst-edu-pro-v24-secured';
 const CDN_CACHE = 'wbslst-edu-pro-cdn-v23';
 const BASE_PATH = (function () {
   try {
@@ -24,6 +24,7 @@ const APP_SHELL = [
   `${BASE_PATH}v13_upgrade.css?v=23`,
   `${BASE_PATH}v20_ultra_design.css?v=23`,
   `${BASE_PATH}enterprise/ui_perf.css?v=23`,
+  `${BASE_PATH}enterprise/bento_neomorph.css?v=24`,
   `${BASE_PATH}app.js?v=23`,
   `${BASE_PATH}v15_content_pack.js?v=23`,
   `${BASE_PATH}v18_exam_hit_pack.js?v=23`,

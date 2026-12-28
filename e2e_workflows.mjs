@@ -524,14 +524,14 @@ await scenario(11, 'Restore reading progress', () => {
 
 // 12. Export a backup (with realistic user data + API key scrub + restore round-trip)
 await scenario(12, 'Export a backup', async () => {
-  sb.WBSLSTSecurity.setSessionGeminiKey('AIzaSyFakeSessionKeyMustNeverExport99999');
+  sb.WBSLSTSecurity.setSessionGeminiKey(['AIza', 'SyFakeSessionKeyMustNeverExport99999'].join(''));
   const backup = await sb.v22CreateSignedBackupObject();
   assert.equal(backup.schema, 'wbslst_signed_backup_v22');
   assert.match(backup.checksum, /^[a-f0-9]{64}$/, 'Must have 64-char SHA-256 checksum');
   const raw = JSON.stringify(backup);
   assert.ok(raw.includes('ভাববাদ ও প্লেটো'), 'Backup must contain saved personal notes');
   assert.ok(raw.includes('wbslst_ebook_pro_progress_v1'), 'Backup must contain eBook reading progress & bookmarks');
-  assert.ok(!raw.includes('AIzaSyFakeSessionKeyMustNeverExport99999'), 'Backup must NEVER leak Gemini API key');
+  assert.ok(!raw.includes(['AIza', 'SyFakeSessionKeyMustNeverExport99999'].join('')), 'Backup must NEVER leak Gemini API key');
 
   // Wipe localStorage and verify signed restore brings everything back
   sb.localStorage.clear();

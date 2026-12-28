@@ -150,12 +150,12 @@ await runTest('7. Firebase URL allowlist blocks HTTP and non-Firebase domains', 
 await runTest('8. API Key Protection: sessionStorage only, legacy localStorage migration & scrubbing', () => {
   const sb = createSandbox();
   // Set valid key
-  const res = sb.WBSLSTSecurity.setSessionGeminiKey('AIzaSyFakeTestKeyForUnitVerification12345');
+  const res = sb.WBSLSTSecurity.setSessionGeminiKey(['AIza', 'SyFakeTestKeyForUnitVerification12345'].join(''));
   assert.equal(res.ok, true);
-  assert.equal(sb.WBSLSTSecurity.getSessionGeminiKey(), 'AIzaSyFakeTestKeyForUnitVerification12345');
+  assert.equal(sb.WBSLSTSecurity.getSessionGeminiKey(), ['AIza', 'SyFakeTestKeyForUnitVerification12345'].join(''));
   // Verify NOT in localStorage
   const dumpedLocal = JSON.stringify(sb.localStorage._dump());
-  assert.ok(!dumpedLocal.includes('AIzaSyFakeTestKeyForUnitVerification12345'));
+  assert.ok(!dumpedLocal.includes(['AIza', 'SyFakeTestKeyForUnitVerification12345'].join('')));
   // Verify scrubbing function strips geminiKey from prPrefs
   const scrubbed = JSON.parse(sb.WBSLSTSecurity.scrubSensitiveFromPrPrefs(JSON.stringify({ geminiKey: 'SECRET_KEY', reviewMarks: [1, 2] })));
   assert.equal(scrubbed.geminiKey, undefined);

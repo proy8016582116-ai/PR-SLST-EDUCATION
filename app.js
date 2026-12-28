@@ -1021,9 +1021,9 @@ b.className = yr === y
 document.getElementById('pyq-ans-toggle').textContent = state.pyqShowAll ? 'উত্তর লুকান' : 'সব উত্তর দেখান';
 const srcEl = document.getElementById('pyq-source-note');
 if (yr === '2016') {
-srcEl.innerHTML = `<span><strong>২০১৬ (1st SLST Education XI-XII):</strong> ১ম SLST Education-এর সম্পূর্ণ ৫৫টি প্রশ্ন ও উত্তর।</span><a href="https://www.infoeducations.com/2025/07/wbssc-slst-education-2016-xi-xii.html" target="_blank" rel="noopener" class="text-indigo-700 font-bold hover:underline">উৎস: Info Educations (৫৫টি প্রশ্ন)</a>`;
+srcEl.innerHTML = `<span><strong>২০১৬ (1st SLST Education XI-XII):</strong> ১ম SLST Education-এর সম্পূর্ণ ৫৫টি প্রশ্ন ও উত্তর।</span><a href="https://www.infoeducations.com/2025/07/wbssc-slst-education-2016-xi-xii.html" target="_blank" rel="noopener noreferrer" class="text-indigo-700 font-bold hover:underline">উৎস: Info Educations (৫৫টি প্রশ্ন)</a>`;
 } else {
-srcEl.innerHTML = `<span><strong>২০২৫ (2nd SLST Education XI-XII, ১৪ সেপ্টেম্বর ২০২৫):</strong> ২য় SLST Education-এর সম্পূর্ণ ৬০টি প্রশ্ন ও উত্তর।</span><span><a href="https://www.youtube.com/watch?v=6shSkszmCGo" target="_blank" rel="noopener" class="text-indigo-700 font-bold hover:underline">VSCE Academy</a> • <a href="https://www.youtube.com/watch?v=O3Ui9mI9Uak" target="_blank" rel="noopener" class="text-indigo-700 font-bold hover:underline">Testbook বিশ্লেষণ</a></span>`;
+srcEl.innerHTML = `<span><strong>২০২৫ (2nd SLST Education XI-XII, ১৪ সেপ্টেম্বর ২০২৫):</strong> ২য় SLST Education-এর সম্পূর্ণ ৬০টি প্রশ্ন ও উত্তর।</span><span><a href="https://www.youtube.com/watch?v=6shSkszmCGo" target="_blank" rel="noopener noreferrer" class="text-indigo-700 font-bold hover:underline">VSCE Academy</a> • <a href="https://www.youtube.com/watch?v=O3Ui9mI9Uak" target="_blank" rel="noopener noreferrer" class="text-indigo-700 font-bold hover:underline">Testbook বিশ্লেষণ</a></span>`;
 }
 const query = (document.getElementById('pyq-search').value || '').trim().toLowerCase();
 const items = (PYQ_DATA[yr] || []).filter(item =>
@@ -1580,13 +1580,24 @@ if (!url) {
 if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">⚠️ অনুগ্রহ করে প্রথমে একটি বৈধ JSON Feed URL (যেমন GitHub Gist Raw URL) লিখুন।</div>';
 return;
 }
-state.syncUrl = url;
+let parsedFeedUrl;
+try { parsedFeedUrl = new URL(url); } catch (e) { parsedFeedUrl = null; }
+if (!parsedFeedUrl || parsedFeedUrl.protocol !== 'https:') {
+if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-bold">🔒 নিরাপত্তার কারণে শুধুমাত্র বৈধ HTTPS (https://) JSON Feed URL অনুমোদিত।</div>';
+return;
+}
+state.syncUrl = parsedFeedUrl.href;
 saveState();
 if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold">⏳ ইন্টারনেট থেকে নতুন প্রশ্ন ফেচ করা হচ্ছে...</div>';
 try {
-const res = await fetch(url, { cache: 'no-store' });
+const res = await fetch(parsedFeedUrl.href, { cache: 'no-store' });
 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-const data = await res.json();
+const rawText = await res.text();
+if (rawText.length > 5 * 1024 * 1024) throw new Error('JSON ফিড ৫ MB সীমা অতিক্রম করেছে');
+const data = (window.WBSLSTCore && window.WBSLSTCore.safeJsonParse)
+  ? window.WBSLSTCore.safeJsonParse(rawText, null)
+  : JSON.parse(rawText);
+if (!data) throw new Error('অবৈধ JSON ডেটা');
 const { added, skipped } = normalizeIncomingQuestions(data, 'ইন্টারনেট সিঙ্ক');
 if (added.length > 0) {
 state.customQuestions = [...added, ...(state.customQuestions || [])];

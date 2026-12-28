@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy with 3025 MCQs, Complete E-Book, 2775 One-Liners, Topper Mastery Lab, Cloud Sync, PR Search and Offline PWA Tools." />
   <meta name="theme-color" content="#0B1120" />
@@ -477,6 +477,7 @@
   <link rel="stylesheet" href="./v13_upgrade.css?v=23" />
 <link rel="stylesheet" href="./v20_ultra_design.css?v=23" />
   <link rel="stylesheet" href="./enterprise/ui_perf.css?v=23" />
+  <link rel="stylesheet" href="./enterprise/bento_neomorph.css?v=24" />
   <link rel="preload" href="./app.js?v=23" as="script" />
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -1457,7 +1458,7 @@
         <div class="bg-white rounded-2xl border-2 border-emerald-100 p-4 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">MyTestSeries কোচিং বিশ্লেষণ</span>
-            <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">মূল সোর্স ↗</a>
+            <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 hover:underline">মূল সোর্স ↗</a>
           </div>
           <h3 class="text-sm font-extrabold text-slate-900">বিভাগভিত্তিক প্রশ্নের ওয়েটেজ ও ১০০ নম্বরের কাঠামো</h3>
           <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
@@ -1472,7 +1473,7 @@
         <div class="bg-white rounded-2xl border-2 border-indigo-100 p-4 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-[11px] font-extrabold">BSSEI কোচিং স্ট্র্যাটেজি</span>
-            <a href="https://blog.bssei.in/slst-education-book-list-bengali/" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">বইয়ের তালিকা ↗</a>
+            <a href="https://blog.bssei.in/slst-education-book-list-bengali/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 hover:underline">বইয়ের তালিকা ↗</a>
           </div>
           <h3 class="text-sm font-extrabold text-slate-900">সেরা রেফারেন্স বই ও ৬০ দিনের রোডম্যাপ</h3>
           <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
@@ -1485,7 +1486,7 @@
         <div class="bg-white rounded-2xl border-2 border-amber-100 p-4 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">ডেমো ক্লাস ও ইন্টারভিউ (২০ নম্বর)</span>
-            <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">গাইড দেখুন ↗</a>
+            <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 hover:underline">গাইড দেখুন ↗</a>
           </div>
           <h3 class="text-sm font-extrabold text-slate-900">১৫–২০ মিনিটের ডেমো ক্লাসের সেরা টপিক</h3>
           <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
@@ -1500,7 +1501,7 @@
         <div class="bg-white rounded-2xl border-2 border-purple-100 p-4 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-900 text-[11px] font-extrabold">Adda247 ও Testbook কৌশল</span>
-            <a href="https://www.adda247.com/teaching-jobs-exam/wbssc-slst-syllabus/" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">Adda247 ↗</a>
+            <a href="https://www.adda247.com/teaching-jobs-exam/wbssc-slst-syllabus/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 hover:underline">Adda247 ↗</a>
           </div>
           <h3 class="text-sm font-extrabold text-slate-900">পরীক্ষার হলে MCQ সমাধানের স্মার্ট টিপস</h3>
           <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4 leading-relaxed">
@@ -1534,7 +1535,7 @@
           <h2 class="text-base sm:text-lg font-extrabold">🎤 WBSSC SLST Education ইন্টারভিউ ও ডেমো ক্লাস গাইড</h2>
           <p class="text-xs text-rose-100 mt-0.5">মৌখিক পরীক্ষা (১০ নম্বর) + শিক্ষণ প্রদর্শনী / Demo Class (১০ নম্বর) = মোট ২০ নম্বর</p>
         </div>
-        <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/20 text-white text-[11px] font-bold hover:underline">গাইড সোর্স ↗</a>
+        <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/20 text-white text-[11px] font-bold hover:underline">গাইড সোর্স ↗</a>
       </div>
 
       <!-- Sub-tabs inside Interview -->
@@ -1800,7 +1801,7 @@
     <p>
       পাঠ্যক্রম ও পরীক্ষার কাঠামো:
       <a href="https://wbssceducation.blogspot.com/p/blog-page_35.html" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">WBSSC SLST Education সিলেবাস</a> •
-      <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener" class="text-indigo-600 font-semibold hover:underline">৬০ MCQ ও ৯০ মিনিট কাঠামো</a>
+      <a href="https://mytestseries.in/bengali/wbssc-slst-education-preparation-guide/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">৬০ MCQ ও ৯০ মিনিট কাঠামো</a>
     </p>
   </footer>
 
@@ -2592,7 +2593,7 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <a href="./si_schools_textbook.html" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white cursor-pointer transition whitespace-nowrap" title="নতুন ট্যাবে খুলুন">↗ নতুন ট্যাব</a>
+      <a href="./si_schools_textbook.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-white/12 hover:bg-white/22 border border-white/20 text-[11px] font-bold text-white cursor-pointer transition whitespace-nowrap" title="নতুন ট্যাবে খুলুন">↗ নতুন ট্যাব</a>
       <a href="./si_schools_textbook.html" download="WBPSC অবর বিদ্যালয় পরিদর্শক (SI of Schools) — শিক্ষাবিজ্ঞান সম্পূর্ণ পাঠ্যপুস্তক.html" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap" title="HTML ফাইল ডাউনলোড করুন">⬇ ডাউনলোড</a>
       <button type="button" onclick="closeSiSModal()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/85 hover:bg-rose-500 text-white text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap" aria-label="বন্ধ করুন">✕ বন্ধ</button>
     </div>
