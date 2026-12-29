@@ -1,6 +1,6 @@
-/* WBSLST Education Pro v23 Enterprise — Offline-First PWA Service Worker */
-const CACHE_NAME = 'wbslst-edu-pro-v24-secured';
-const CDN_CACHE = 'wbslst-edu-pro-cdn-v23';
+/* WBSLST Education Pro v25 Enterprise Shielded — Offline-First PWA Service Worker */
+const CACHE_NAME = 'wbslst-edu-pro-v25';
+const CDN_CACHE = 'wbslst-edu-pro-cdn-v25';
 const BASE_PATH = (function () {
   try {
     if (self.registration && self.registration.scope) {
@@ -21,23 +21,25 @@ const ALLOWED_CDN_HOSTS = new Set([
 const APP_SHELL = [
   BASE_PATH,
   `${BASE_PATH}index.html`,
-  `${BASE_PATH}v13_upgrade.css?v=23`,
-  `${BASE_PATH}v20_ultra_design.css?v=23`,
-  `${BASE_PATH}enterprise/ui_perf.css?v=23`,
-  `${BASE_PATH}enterprise/bento_neomorph.css?v=24`,
-  `${BASE_PATH}app.js?v=23`,
-  `${BASE_PATH}v15_content_pack.js?v=23`,
-  `${BASE_PATH}v18_exam_hit_pack.js?v=23`,
-  `${BASE_PATH}v19_rank_decider_pack.js?v=23`,
-  `${BASE_PATH}v24_question_setter_pack.js?v=24`,
-  `${BASE_PATH}v13_upgrade.js?v=23`,
-  `${BASE_PATH}v14_genius_trainer.js?v=23`,
-  `${BASE_PATH}v20_ultra_design.js?v=23`,
-  `${BASE_PATH}enterprise/core.js?v=23`,
-  `${BASE_PATH}v22_security_pack.js?v=23`,
-  `${BASE_PATH}enterprise/security.js?v=23`,
-  `${BASE_PATH}enterprise/ebook_reader.js?v=23`,
-  `${BASE_PATH}manifest.json?v=23`,
+  `${BASE_PATH}v13_upgrade.css?v=25`,
+  `${BASE_PATH}v20_ultra_design.css?v=25`,
+  `${BASE_PATH}enterprise/ui_perf.css?v=25`,
+  `${BASE_PATH}enterprise/bento_neomorph.css?v=25`,
+  `${BASE_PATH}enterprise/content_shield.css?v=25`,
+  `${BASE_PATH}enterprise/content_shield.js?v=25`,
+  `${BASE_PATH}app.js?v=25`,
+  `${BASE_PATH}v15_content_pack.js?v=25`,
+  `${BASE_PATH}v18_exam_hit_pack.js?v=25`,
+  `${BASE_PATH}v19_rank_decider_pack.js?v=25`,
+  `${BASE_PATH}v24_question_setter_pack.js?v=25`,
+  `${BASE_PATH}v13_upgrade.js?v=25`,
+  `${BASE_PATH}v14_genius_trainer.js?v=25`,
+  `${BASE_PATH}v20_ultra_design.js?v=25`,
+  `${BASE_PATH}enterprise/core.js?v=25`,
+  `${BASE_PATH}v22_security_pack.js?v=25`,
+  `${BASE_PATH}enterprise/security.js?v=25`,
+  `${BASE_PATH}enterprise/ebook_reader.js?v=25`,
+  `${BASE_PATH}manifest.json?v=25`,
   `${BASE_PATH}icon-192.png`,
   `${BASE_PATH}icon-512.png`
 ];

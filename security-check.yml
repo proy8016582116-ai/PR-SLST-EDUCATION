@@ -52,4 +52,5 @@ jobs:
         run: |
           node tests/enterprise_test_suite.mjs
           node tests/ebook_reader_test_suite.mjs
+          node tests/content_shield_test.mjs
           node tests/e2e_workflows.mjs

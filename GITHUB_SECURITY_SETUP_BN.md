@@ -1,6 +1,6 @@
 # GitHub Public Repository Security Setup Guide (বাংলা গাইড)
 
-এই `v24 Full Secured` প্যাকেজটি GitHub Pages-এ পাবলিক রিপো হিসেবে আপলোড করার পর নিচের ৫টি ধাপ অন করে নিন:
+এই `v25 Enterprise Shielded` প্যাকেজটি GitHub Pages-এ পাবলিক রিপো হিসেবে আপলোড করার পর নিচের ৫টি ধাপ অন করে নিন:
 
 ## ১. GitHub Pages-এ HTTPS বাধ্যতামূলক করুন
 1. আপনার রিপোর **Settings → Pages**-এ যান।

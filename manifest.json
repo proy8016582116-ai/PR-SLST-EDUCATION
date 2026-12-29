@@ -2,7 +2,7 @@
   "id": "/PR-SLST-EDUCATION/",
   "name": "WBSLST Education Pro — Code-10",
   "short_name": "WBSLST Edu",
-  "description": "WBSLST Education Code-10 and WBCHSE XI-XII Pro Study App by Prasenjit Roy featuring 3025 MCQs, 10-Chapter Complete E-Book, 2775 One-Liners, 60-Mark Mock Tests and Offline Study Tools.",
+  "description": "WBSLST Education Pro v25 (Code-10) by Prasenjit Roy featuring 3,395+ MCQs, 10-Unit Complete E-Book, One-Liners, 60-Mark Mock Tests, Bento+Neomorphism UI, Content Shield and Offline PWA Tools.",
   "start_url": "/PR-SLST-EDUCATION/index.html",
   "scope": "/PR-SLST-EDUCATION/",
   "display": "standalone",
@@ -60,5 +60,6 @@
       "form_factor": "narrow",
       "label": "WBSLST Education Pro Mobile"
     }
-  ]
+  ],
+  "version": "25.0.0"
 }

@@ -1,9 +1,9 @@
-# Security Policy — WBSLST Education Pro (v24 Full Secured Edition)
+# Security Policy — WBSLST Education Pro (v25 Enterprise Shielded Edition)
 
 ## Supported Version
 | Version | Status |
 | :--- | :--- |
-| v24 (Full Secured Enterprise PWA) | Actively Supported |
+| v25 (Enterprise Shielded PWA) | Actively Supported |
 | v22 and earlier | Legacy — Upgrade recommended |
 
 ## Built-in Client-Side Protections
